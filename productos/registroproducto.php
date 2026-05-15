@@ -11,12 +11,12 @@ if ($conn->connect_error){
 }
 
 
-$codigo = $_POST['Codigo'];
-$nombre = $_POST['NombreProducto'];
-$precio = $_POST['PrecioProducto'];
-$descripcion = $_POST['DetalleProducto'];
-$stock = $_POST['Stock'];
-$costo = $_POST['CostoProducto'];
+$codigo = $_POST['codigo'];
+$nombre = $_POST['nombre'];
+$precio = $_POST['precio'];
+$descripcion = $_POST['descripcion'];
+$stock = $_POST['stock'];
+$costo = $_POST['costo'];
 $sql = "INSERT INTO productos (codigo, nombre, precio, descripcion, stock, costo)
 VALUES ('$codigo','$nombre','$precio', '$descripcion', '$stock', '$costo' )";
 
