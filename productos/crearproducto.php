@@ -4,21 +4,22 @@ $username = "root";
 $password = "";
 $bdname = "proyectocuba";
 
-$conexion = new mysqli($servername, $username, $password, $bdname);
+$conn = new mysqli($servername, $username, $password, $bdname);
 
 if ($conexion->connect_error) {
-    die("Hubo un error al conectar a la base de datos");
+     die ("Conexion fallida:".$conn->connect_error);
 }
-
-/* VALIDAR SI EL FORMULARIO FUE ENVIADO */
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
-    $codigo = $_POST['codigo'];
-    $nombre = $_POST['nombre'];
-    $descripcion = $_POST['descripcion'];
-    $precio = $_POST['precio'];
-    $costo = $_POST['costo'];
-    $stock = $_POST['stock'];
+$codigo=$_GET['codigo'];
+$sql="SELECT * FROM productos WHERE codigo='$codigo'";
+$resultado=$conn->query($sql);
+    if($resultado->num_rows > 0){
+        while($fila=$resultado->fetch_assoc()){
+            $nombre=$fila['nombre'];
+            $precio=$fila['precio'];
+            $descripcion=$fila['descripcion'];
+            $stock=$fila['stock'];
+            $costo=$fila['costo'];
+        }
 
     $sql = "INSERT INTO productos(codigo, nombre, descripcion, precio, costo, stock)
             VALUES ('$codigo','$nombre','$descripcion','$precio','$costo','$stock')";
@@ -36,7 +37,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta charset="UTF-8">
     <title>Registro de Perfumes</title>
 
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.3.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.js"></script>
 
     <style>
         body{
