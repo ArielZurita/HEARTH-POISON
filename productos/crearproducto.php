@@ -6,6 +6,6 @@
     <title>Crear Producto</title>
 </head>
 <body>
-
+<h1>validacion con estilos</h1>
 </body>
 </html>

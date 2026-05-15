@@ -11,17 +11,17 @@ if ($conn->connect_error){
 }
 
 
-$codigo = $_POST['codigo'];
+$CI = $_POST['CI'];
 $nombre = $_POST['nombre'];
-$precio = $_POST['precio'];
-$descripcion = $_POST['descripcion'];
-$stock = $_POST['stock'];
-$costo = $_POST['costo'];
-$sql = "INSERT INTO productos (codigo, nombre, precio, descripcion, stock, costo)
-VALUES ('$codigo','$nombre','$precio', '$descripcion', '$stock', '$costo' )";
+$direccion = $_POST['direccion'];
+$celular = $_POST['celular'];
+$rol = $_POST['rol'];
+$estado = $_POST['estado'];
+$sql = "INSERT INTO productos (CI, nombre, direccion, celular, rol, estado)
+VALUES ('$CI','$nombre','$direccion', '$celular', '$rol', '$estado' )";
 
 if($conn->query($sql) == TRUE){
-    echo "Nuevo producto creado.";
+    echo "Nuevo usuario creado.";
 }
 else{
     echo"Error: ".$sql. "". $conn->error;
