@@ -36,19 +36,6 @@
 }
 
 
-#sapito{
-  background:#111;
-  text-align:center;
-  padding:30px;
-  margin-top:40px;
-  animation:aparecer 1.5s ease;
-}
-
-#sapito h3{
-  color:red;
-  margin-bottom:10px;
-}
-
     </style>
 </head>
 <body>
@@ -57,23 +44,14 @@
   <h1 id="uriiii">HEARTH POISON</h1>
 
   <nav id="uriiiii">
-    <a href="#">Inicio</a>
-    <a href="#">Luxury</a>
-    <a href="productos.html">Productos</a>
-    <a href="#">Galería</a>
+    <a href="paginaprincipal.html">Inicio</a> 
     <a href="">Mision Vision</a>
+    <a href="productos.php">Productos</a>
+    <a href="galeria.php">Galería</a>
     <a href="">Contactos</a>
   
 
-    <footer id="sapito">
-
-  <h3>HEARTH POISON</h3>
-
-  <p>
-    Luxury • Style • Power
-  </p>
-
-</footer>
+   
 
 </header>
 </body>
