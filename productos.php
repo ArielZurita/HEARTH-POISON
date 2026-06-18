@@ -12,31 +12,27 @@
         ?>
 
     </header>
-    <nav>
-        <div><a href=""><img src="" alt=""></a></div>     
-        <div><a href=""><img src="" alt=""></a></div>
-        <div><a href=""><img src="" alt=""></a></div>
-    </nav>
-    <section id="sapo">
+
+  <section id="sapo">
 
   <h2>PRODUCTOS</h2>
 
   <div id="cubaa">
 
     <div id="cubix">
-      <img src="PPP.webp">
+      <img src="imagenes/GIO.jpg">
       <h3>ACQUA DI GIO</h3>
       <p>Elegancia masculina.</p>
     </div>
 
     <div id="cubix">
-      <img src="JJJ.avif">
+      <img src="imagenes/versace.webp">
       <h3>VERSACE EROS</h3>
       <p>Oscuridad elegante.</p>
     </div>
 
     <div id="cubix">
-      <img src="pppp.webp">
+      <img src="imagenes/le beau.jpg">
       <h3>LE BEAU PARADISE</h3>
       <p>Diseñado para destacar.</p>
     </div>
