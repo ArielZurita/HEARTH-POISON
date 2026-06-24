@@ -1,36 +1,4 @@
-<?php
-$servername = "localhost";
-$username = "root";
-$password = "";
-$bdname = "proyectocuba";
 
-$conn = new mysqli($servername, $username, $password, $bdname);
-
-if ($conexion->connect_error) {
-     die ("Conexion fallida:".$conn->connect_error);
-}
-$codigo=$_GET['codigo'];
-$sql="SELECT * FROM productos WHERE codigo='$codigo'";
-$resultado=$conn->query($sql);
-    if($resultado->num_rows > 0){
-        while($fila=$resultado->fetch_assoc()){
-            $nombre=$fila['nombre'];
-            $precio=$fila['precio'];
-            $descripcion=$fila['descripcion'];
-            $stock=$fila['stock'];
-            $costo=$fila['costo'];
-        }
-
-    $sql = "INSERT INTO productos(codigo, nombre, descripcion, precio, costo, stock)
-            VALUES ('$codigo','$nombre','$descripcion','$precio','$costo','$stock')";
-
-    if ($conexion->query($sql) === TRUE) {
-        echo "Se registró correctamente";
-    } else {
-        echo $conexion->error;
-    }
-}
-?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -109,7 +77,7 @@ $resultado=$conn->query($sql);
 
 <div class="contenedor">
 
-    <h2>Registro de Perfumes</h2>
+    <h2>Crear Producto</h2>
 
     <form id="formulario" action="" method="POST">
 

@@ -55,30 +55,6 @@ CREATE TABLE IF NOT EXISTS `proyetocuba`.`pedidos` (
 ENGINE = InnoDB;
 
 
--- -----------------------------------------------------
--- Table `proyetocuba`.`carrito`
--- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `proyetocuba`.`carrito` (
-  `productos_codigo` INT NOT NULL,
-  `pedidos_id` INT NOT NULL,
-  `cantidad` VARCHAR(45) NULL,
-  `costototal` VARCHAR(45) NULL,
-  PRIMARY KEY (`productos_codigo`, `pedidos_id`),
-  INDEX `fk_productos_has_pedidos_pedidos1_idx` (`pedidos_id` ASC) VISIBLE,
-  INDEX `fk_productos_has_pedidos_productos_idx` (`productos_codigo` ASC) VISIBLE,
-  CONSTRAINT `fk_productos_has_pedidos_productos`
-    FOREIGN KEY (`productos_codigo`)
-    REFERENCES `proyetocuba`.`productos` (`codigo`)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION,
-  CONSTRAINT `fk_productos_has_pedidos_pedidos1`
-    FOREIGN KEY (`pedidos_id`)
-    REFERENCES `proyetocuba`.`pedidos` (`id`)
-    ON DELETE NO ACTION
-    ON UPDATE NO ACTION)
-ENGINE = InnoDB;
-
-
 SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
