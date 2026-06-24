@@ -23,7 +23,7 @@
                Familia olfativa: Oriental · Amaderada · Especiada
 Sensación: Cálida, intensa y sofisticada
 Ideal para: Noches, eventos especiales y temporadas frías
-Duración: Prolongada, con una presencia envolvente y elegante.
+Duración: Prolongada, con una presencia envolvente y elegante.a
             </p>
             <p class="precio">
                 Bs.1200
