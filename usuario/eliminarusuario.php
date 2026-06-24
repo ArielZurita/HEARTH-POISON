@@ -2,7 +2,7 @@
 $servername = "localhost";
 $username = "root";
 $password = "";
-$bdname = "proyectocuba";
+$bdname = "proyetocuba";
 
 $conexion = new mysqli($servername, $username,$password,$bdname);
 
