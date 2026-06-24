@@ -59,9 +59,9 @@ nav a:hover, nav a.active {
      <header>
         <h1>HEARTH POISON</h1>
         <nav>
-            <a href="../paginaprincipal.php" class="active">Inicio</a>
-            <a href="../paginanosotros.php">Nosotros</a>
-            <a href="../paginaproductos.php">Productos</a>
+            <a href="/HEARTH-POISON/paginaprincipal.php" class="active">Inicio</a>
+            <a href="/HEARTH-POISON/paginanosotros.php">Nosotros</a>
+            <a href="/HEARTH-POISON/paginaproductos.php">Productos</a>
             <a href="/HEARTH-POISON/usuario/paginasesion.php">Iniciar Sesión</a>
         </nav>
     </header>

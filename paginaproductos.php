@@ -45,6 +45,7 @@
                     </div>
                 </div>
                 </a>
+                <a href="productosinfo/paradise.php">
                 <div class="product-card">
                     <div class="img-container">
                         <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=600&auto=format&fit=crop" alt="Le Beau">
@@ -56,6 +57,8 @@
                         <button class="btn-add">Añadir al Carrito</button>
                     </div>
                 </div>
+                </a>
+                <a href="productosinfo/bleu.php">
                 <div class="product-card">
                     <div class="img-container">
                         <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=600&auto=format&fit=crop" alt="Bleu de Chanel">
@@ -67,6 +70,8 @@
                         <button class="btn-add">Añadir al Carrito</button>
                     </div>
                 </div>
+                </a>
+                <a href="productosinfo/noir.php">
                 <div class="product-card">
                     <div class="img-container">
                         <img src="https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?q=80&w=600&auto=format&fit=crop" alt="Noir Extreme">
@@ -78,6 +83,8 @@
                         <button class="btn-add">Añadir al Carrito</button>
                     </div>
                 </div>
+                </a>
+                <a href="productosinfo/sauvage.php">
                 <div class="product-card">
                     <div class="img-container">
                         <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=600&auto=format&fit=crop" alt="Sauvage">
@@ -89,6 +96,8 @@
                         <button class="btn-add">Añadir al Carrito</button>
                     </div>
                 </div>
+                </a>
+                <a href="productosinfo/oud.php">
                 <div class="product-card">
                     <div class="img-container">
                         <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=600&auto=format&fit=crop" alt="Oud Wood">
@@ -100,6 +109,8 @@
                         <button class="btn-add">Añadir al Carrito</button>
                     </div>
                 </div>
+                </a>
+                <a href="productosinfo/aventus.php">
                 <div class="product-card">
                     <div class="img-container">
                         <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=600&auto=format&fit=crop" alt="Creed Aventus">
@@ -111,6 +122,8 @@
                         <button class="btn-add">Añadir al Carrito</button>
                     </div>
                 </div>
+                </a>
+                <a href="productosinfo/libre.php">
                 <div class="product-card">
                     <div class="img-container">
                         <img src="https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?q=80&w=600&auto=format&fit=crop" alt="Libre">
@@ -122,6 +135,8 @@
                         <button class="btn-add">Añadir al Carrito</button>
                     </div>
                 </div>
+                </a>
+                <a href="productosinfo/interlude.php">
                 <div class="product-card">
                     <div class="img-container">
                         <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=600&auto=format&fit=crop" alt="Interlude">
@@ -133,6 +148,8 @@
                         <button class="btn-add">Añadir al Carrito</button>
                     </div>
                 </div>
+                 </a>
+                 <a href="productosinfo/rouge.php">
                 <div class="product-card">
                     <div class="img-container">
                         <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=600&auto=format&fit=crop" alt="Baccarat">
@@ -144,6 +161,8 @@
                         <button class="btn-add">Añadir al Carrito</button>
                     </div>
                 </div>
+                </a>
+                 <a href="productosinfo/light.php">
                 <div class="product-card">
                     <div class="img-container">
                         <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=600&auto=format&fit=crop" alt="Light Blue">
@@ -155,39 +174,8 @@
                         <button class="btn-add">Añadir al Carrito</button>
                     </div>
                 </div>
-                <div class="product-card">
-                    <div class="img-container">
-                        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=600&auto=format&fit=crop" alt="One Million">
-                    </div>
-                    <div class="product-info">
-                        <div class="brand">Paco Rabanne</div>
-                        <h3>1 Million Royal</h3>
-                        <div class="precio">Bs. 750</div>
-                        <button class="btn-add">Añadir al Carrito</button>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="img-container">
-                        <img src="https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?q=80&w=600&auto=format&fit=crop" alt="Tobacco Vanille">
-                    </div>
-                    <div class="product-info">
-                        <div class="brand">Tom Ford</div>
-                        <h3>Tobacco Vanille</h3>
-                        <div class="precio">Bs. 1,850</div>
-                        <button class="btn-add">Añadir al Carrito</button>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="img-container">
-                        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=600&auto=format&fit=crop" alt="Layton">
-                    </div>
-                    <div class="product-info">
-                        <div class="brand">Parfums de Marly</div>
-                        <h3>Layton Royal</h3>
-                        <div class="precio">Bs. 1,900</div>
-                        <button class="btn-add">Añadir al Carrito</button>
-                    </div>
-                </div>
+                </a>
+               
             </div>
         </section>
     </main>

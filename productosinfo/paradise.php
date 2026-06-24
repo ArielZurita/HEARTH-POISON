@@ -11,26 +11,22 @@
      <?php include '../header.php'; ?>
     <section class="principal" >
         <section class="imagen">
-           <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=600&auto=format&fit=crop" alt="Versace Eros">
+           <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=600&auto=format&fit=crop" alt="Le Beau">
                     
         </section>
         <section class="informacion">
             <p class="categoria">Perfume de varón</p>
             <h1>Le Beau Paradise<h1>
             <h2>Jean Paul Gaultier</h2>
-            <p class="desc">Versace Eros es una fragancia intensa y seductora inspirada en la pasión, la fuerza y la confianza. Su 
-                apertura fresca combina notas de menta, limón y manzana verde, que evolucionan hacia un corazón aromático y 
-                sofisticado. El fondo de vainilla, cedro y vetiver aporta profundidad y un carácter irresistible que deja una 
-                impresión duradera.</p>
+            <p class="desc">Una fragancia fresca, exótica y cautivadora que transporta a un jardín paradisíaco lleno de contrastes vibrantes. Le Beau Paradise Garden combina notas verdes y acuáticas con acordes tropicales que evocan libertad, aventura y sofisticación. Su aroma evoluciona hacia una base cálida y envolvente que deja una estela irresistible y moderna.</p>
             <p class="det">
-               Familia olfativa: Aromática Fougère
-                Aroma: Fresco, dulce y amaderado
-                Ideal para: Salidas nocturnas, eventos especiales y uso casual
-            Duración: Larga duración
-            Estilo: Audaz, sofisticado y cautivador
+               Familia olfativa: Aromática · Verde · Amaderada
+Sensación: Fresca, tropical y seductora
+Ideal para: Uso diurno, primavera y verano
+Duración: Prolongada con una presencia elegante y equilibrada.
             </p>
             <p class="precio">
-                Bs.650
+                Bs.700
             </p>
             <button>Añadir al carrito</button>
         </section>
