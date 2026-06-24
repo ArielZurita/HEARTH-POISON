@@ -1,4 +1,4 @@
- <?php
+<?php
 $servername = "localhost";
 $username = "root";
 $password = "";
@@ -13,199 +13,266 @@ if ($conn->connect_error) {
 $sql = "SELECT * FROM usuario";
 ?>
 
-<style>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios</title>
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
 
-body{
-    font-family:'Poppins',sans-serif;
-    background:#DAD7CD;
-    padding:35px;
-    margin-top:75px
-}
+        body{
+            min-height: 100vh;
+            background: #0a0a0a;
+            padding: 120px 40px 40px 40px;
+            position: relative;
+            overflow-x: auto;
+        }
 
+        /* VIDEO DE FONDO OPCIONAL */
+        video{
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
 
-.contenedor{
-    background:white;
-    padding:35px;
-    border-radius:30px;
-    box-shadow:0px 10px 25px rgba(52,78,65,0.15);
-}
+        .capa{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.60);
+            z-index: -1;
+        }
 
-h1{
-    text-align:center;
-    color:#344E41;
-    font-size:38px;
-    margin-bottom:5px;
-}
+        .contenedor{
+            width: 95%;
+            max-width: 1300px;
+            margin: auto;
+            background: rgba(20,20,20,0.90);
+            padding: 35px;
+            border-radius: 15px;
+            border: 3px solid rgba(255, 75, 246, 0.83);
+            box-shadow: 0 0 30px rgba(0,0,0,.6);
+            backdrop-filter: blur(4px);
+        }
 
-.subtitulo{
-    text-align:center;
-    color:#588157;
-    margin-bottom:30px;
-    font-size:15px;
-}
+        h1{
+            text-align:center;
+            color:white;
+            font-weight:300;
+            letter-spacing:4px;
+            text-transform:uppercase;
+            margin-bottom:10px;
+        }
 
-.tabla-estilo{
-    width:100%;
-    border-collapse:collapse;
-    overflow:hidden;
-    border-radius:18px;
-}
+        .subtitulo{
+            text-align:center;
+            color:#d0d0d0;
+            margin-bottom:30px;
+            font-size:14px;
+            letter-spacing:1px;
+        }
 
-.tabla-estilo th{
-    background:#3A5A40;
-    color:white;
-    padding:15px;
-    font-size:15px;
-    letter-spacing:1px;
-}
+        .tabla-responsive{
+            overflow-x:auto;
+            border-radius: 12px;
+        }
 
-.tabla-estilo td{
-    padding:14px;
-    text-align:center;
-    background:#F8F7F3;
-    border-bottom:1px solid #DAD7CD;
-    color:#344E41;
-}
+        .tabla-estilo{
+            width:100%;
+            border-collapse: collapse;
+            min-width: 950px;
+            overflow: hidden;
+            border-radius: 12px;
+        }
 
-.tabla-estilo tr:hover td{
-    background:#E8E5DC;
-    transition:0.3s;
-}
+        .tabla-estilo th{
+            background: rgba(255, 75, 246, 0.83);
+            color: white;
+            padding: 15px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
 
-button{
-    border:none;
-    padding:9px 15px;
-    border-radius:12px;
-    font-family:'Poppins',sans-serif;
-    font-weight:500;
-    cursor:pointer;
-    transition:0.3s;
-    margin:2px;
-}
+        .tabla-estilo td{
+            padding: 14px;
+            text-align: center;
+            background: rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            color: white;
+        }
 
-/* BOTONES */
+        .tabla-estilo tr:hover td{
+            background: rgba(255,255,255,0.10);
+            transition: 0.3s;
+        }
 
-.editar{
-    background:#A3B18A;
-    color:#344E41;
-}
+        button{
+            border:none;
+            padding:10px 15px;
+            border-radius:8px;
+            font-weight:500;
+            cursor:pointer;
+            transition:0.3s;
+            margin:2px;
+        }
 
-.editar:hover{
-    background:#8E9F73;
-    transform:scale(1.05);
-}
+        .editar{
+            background:#ff4bf6;
+            color:white;
+        }
 
-.eliminar{
-    background:#588157;
-    color:white;
-}
+        .editar:hover{
+            background:#e13ad8;
+            transform:scale(1.05);
+        }
 
-.eliminar:hover{
-    background:#3A5A40;
-    transform:scale(1.05);
-}
+        .mostrar{
+            background:transparent;
+            color:white;
+            border:1px solid white;
+        }
 
-.mostrar{
-    background:#DAD7CD;
-    color:#344E41;
-    border:1px solid #A3B18A;
-}
+        .mostrar:hover{
+            background:white;
+            color:black;
+            transform:scale(1.05);
+        }
 
-.mostrar:hover{
-    background:#A3B18A;
-    transform:scale(1.05);
-}
+        .nuevo{
+            margin-top:25px;
+            background:transparent;
+            border:1px solid white;
+            color:white;
+            font-size:15px;
+            padding:12px 22px;
+            letter-spacing:2px;
+            text-transform:uppercase;
+        }
 
-.nuevo{
-    margin-top:25px;
-    background:#344E41;
-    color:white;
-    font-size:16px;
-    padding:12px 22px;
-}
+        .nuevo:hover{
+            background:white;
+            color:black;
+            transform:scale(1.05);
+        }
 
-.nuevo:hover{
-    background:#3A5A40;
-    transform:scale(1.05);
-}
+        .boton-centro{
+            display:flex;
+            justify-content:center;
+            margin-top:25px;
+        }
 
-.boton-centro{
-    display:flex;
-    justify-content:center;
-    margin-top:20px;
-}
+        .sin-registros{
+            text-align:center;
+            color:white;
+            padding:20px;
+        }
 
-</style>
+        @media (max-width: 768px){
+            body{
+                padding: 100px 15px 20px 15px;
+            }
+
+            .contenedor{
+                padding: 20px;
+            }
+
+            h1{
+                font-size: 26px;
+                letter-spacing: 2px;
+            }
+
+            .subtitulo{
+                font-size: 13px;
+            }
+
+            button{
+                padding:8px 12px;
+                font-size:12px;
+            }
+
+            .nuevo{
+                width:100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<?php include '../header.php'; ?>
+<div class="capa"></div>
 
 <div class="contenedor">
-
     <h1>Gestión de Usuarios</h1>
     <p class="subtitulo">Lista completa de usuarios registrados</p>
 
-<?php
+    <div class="tabla-responsive">
+        <table class="tabla-estilo">
+            <tr>
+                <th>CI</th>
+                <th>Nombre</th>
+                <th>Dirección</th>
+                <th>Celular</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
 
-echo "<table class='tabla-estilo'>";
+            <?php
+            $resultado = $conn->query($sql);
 
-echo "
-<tr>
-    <th>CI</th>
-    <th>Nombre</th>
-    <th>Direccion</th>
-    <th>Celular</th>
-    <th>Rol</th>
-    <th>Estado</th>
-    <th>Acciones</th>
-</tr>
-";
+            if ($resultado->num_rows > 0){
+                while($fila = $resultado->fetch_assoc()){
+                    $CI = $fila['CI'];
+                    echo "<tr>
+                            <td>".$fila['CI']."</td>
+                            <td>".$fila['nombre']."</td>
+                            <td>".$fila['direccion']."</td>
+                            <td>".$fila['celular']."</td>
+                            <td>".$fila['rol']."</td>
+                            <td>".$fila['estado']."</td>
+                            <td>
+                                <a href='actualizarusuario.php?CI=$CI'>
+                                    <button class='editar'>Editar</button>
+                                </a>
 
-$resultado = $conn->query($sql);
+                                <a href='mostrarusuario.php?CI=$CI'>
+                                    <button class='mostrar'>Mostrar</button>
+                                </a>
+                            </td>
+                          </tr>";
+                }
+            } else {
+                echo "<tr>
+                        <td colspan='7' class='sin-registros'>No hay usuarios registrados</td>
+                      </tr>";
+            }
 
-if ($resultado->num_rows > 0){
+            $conn->close();
+            ?>
+        </table>
+    </div>
 
-    while($fila = $resultado->fetch_assoc()){
-
-        $CI = $fila['CI'];
-
-        echo "<tr>";
-
-        echo "
-        <td>".$fila['CI']."</td>
-        <td>".$fila['nombre']."</td>
-        <td>".$fila['direccion']."</td>
-        <td>".$fila['numero']."</td>
-        <td>".$fila['rol']."</td>
-        <td>".$fila['estado']."</td>
-
-        <td>
-            <a href='actualizarusuario.php?CI=$CI'>
-                <button class='editar'>Editar</button>
-            </a>
-
-            
-
-            <a href='mostrarusuario.php?CI=$CI'>
-                <button class='mostrar'>Mostrar</button>
-            </a>
-        </td>
-        ";
-
-        echo "</tr>";
-    }
-}
-
-echo "</table>";
-?>
-
-<div class="boton-centro">
-    <a href="crearusuario.php">
-        <button class="nuevo">Nuevo usuario</button>
-    </a>
+    <div class="boton-centro">
+        <a href="crearusuario.php">
+            <button class="nuevo">Nuevo usuario</button>
+        </a>
+    </div>
 </div>
 
-</div>
+</body>
+</html>
