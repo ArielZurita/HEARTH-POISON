@@ -5,23 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catálogo | HEARTH POISON</title>
     <link rel="stylesheet" href="urielgood.css">
+    <style>
+        *{
+            text-decoration:none;
+        }
+    </style>
 </head>
 <body>
 
-    <header>
-        <h1>HEARTH POISON</h1>
-        <nav>
-            <a href="paginaprincipal.php">Inicio</a>
-            <a href="paginanosotros.php">Nosotros</a>
-            <a href="paginaproductos.php" class="active">Productos</a>
-            <a href="/HEARTH-POISON/usuario/paginasesion.php">Iniciar Sesión</a>
-        </nav>
-    </header>
+  <?php include 'header.php'; ?>
 
     <main>
         <section class="animate-fade">
             <h2 class="section-title">El Catálogo</h2>
-
+        <a href="productosinfo/acqua.php">
             <div class="cards-grid">
                 <div class="product-card">
                     <div class="img-container">
@@ -34,6 +31,8 @@
                         <button class="btn-add">Añadir al Carrito</button>
                     </div>
                 </div>
+                </a>
+                <a href="productosinfo/eros.php">
                 <div class="product-card">
                     <div class="img-container">
                         <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=600&auto=format&fit=crop" alt="Versace Eros">
@@ -45,6 +44,7 @@
                         <button class="btn-add">Añadir al Carrito</button>
                     </div>
                 </div>
+                </a>
                 <div class="product-card">
                     <div class="img-container">
                         <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=600&auto=format&fit=crop" alt="Le Beau">
@@ -192,18 +192,7 @@
         </section>
     </main>
 
-    <footer>
-        <div class="footer-content">
-            <div class="footer-brand">
-                <h3>HEARTH POISON</h3>
-                <p style="color: #666; font-size: 12px; letter-spacing: 2px;">LUXURY • STYLE • POWER</p>
-            </div>
-            <div class="footer-info">
-                <p>📍 Cochabamba - Bolivia</p>
-                <p>📞 +591 70000000 | contacto@hearthpoison.com</p>
-            </div>
-        </div>
-    </footer>
+    <?php include 'footer.php'; ?>
 
 </body>
 </html>
