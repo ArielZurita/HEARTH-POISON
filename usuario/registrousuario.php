@@ -1,5 +1,4 @@
 <?php
-
 $servername = "localhost";
 $username = "root";
 $password = "";
@@ -12,12 +11,12 @@ if ($conn->connect_error) {
 }
 
 if (
-    !empty($_POST['CI']) &&
-    !empty($_POST['nombre']) &&
-    !empty($_POST['direccion']) &&
-    !empty($_POST['celular']) &&
-    !empty($_POST['rol']) &&
-    !empty($_POST['estado'])
+    isset($_POST['CI']) &&
+    isset($_POST['nombre']) &&
+    isset($_POST['direccion']) &&
+    isset($_POST['celular']) &&
+    isset($_POST['rol']) &&
+    isset($_POST['estado'])
 ) {
 
     $CI = $_POST['CI'];
@@ -27,13 +26,15 @@ if (
     $rol = $_POST['rol'];
     $estado = $_POST['estado'];
 
-    $sql = "INSERT INTO productos
+    $sql = "INSERT INTO usuario
             (CI, nombre, direccion, celular, rol, estado)
             VALUES
             ('$CI', '$nombre', '$direccion', '$celular', '$rol', '$estado')";
 
     $registroExitoso = $conn->query($sql);
 
+}else {
+    $registroExitoso = false;
 }
 
 ?>
@@ -47,40 +48,67 @@ if (
 <style>
 
 body{
-    font-family: Arial, sans-serif;
-    background:#f4f4f4;
+    font-family: 'Arial', sans-serif;
+    background: #0a0a0a;
     display:flex;
     justify-content:center;
     align-items:center;
     min-height:100vh;
+    margin:0;
+    color:white;
 }
 
 .mensaje{
-    background:white;
-    padding:40px;
-    border-radius:15px;
+    background: rgba(20,20,20,0.95);
+    padding:50px;
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:10px;
     text-align:center;
-    box-shadow:0 0 10px rgba(0,0,0,.2);
+    box-shadow:0 0 30px rgba(0,0,0,.6);
+    max-width:500px;
+    width:90%;
+}
+
+.mensaje h2{
+    font-size:32px;
+    font-weight:300;
+    letter-spacing:3px;
+    margin-bottom:20px;
+    text-transform:uppercase;
+}
+
+.mensaje p{
+    color:#bdbdbd;
+    font-size:16px;
+    letter-spacing:1px;
+    line-height:1.6;
 }
 
 .exito{
-    color:green;
+    color:#ffffff;
 }
 
 .error{
-    color:red;
+    color:#d9534f;
 }
 
 a{
     display:inline-block;
-    margin-top:20px;
-    padding:10px 20px;
-    background:#007bff;
+    margin-top:30px;
+    padding:14px 35px;
+    border:1px solid #ffffff;
+    background:transparent;
     color:white;
     text-decoration:none;
-    border-radius:8px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    transition:all .3s ease;
 }
 
+a:hover{
+    background:white;
+    color:black;
+}
 </style>
 
 </head>
@@ -92,25 +120,22 @@ a{
 
 if($registroExitoso){
 
-    echo "<h2 class='exito'>Usuario registrado correctamente</h2>";
-    echo "<p>Los datos fueron guardados en la base de datos.</p>";
+    echo "<h1 class='exito'>✓ Usuario Registrado</h1>";
+    echo "<p>El nuevo usuario fue creado con éxito.</p>";
 
 }else{
 
-    echo "<h2 class='error'>No se pudo registrar el usuario</h2>";
+    echo "<h1 class='error'>✕ Error</h1>";
+    echo "<p>No se pudo registrar el usuario.</p>";
 
     if($conn->error){
         echo "<p class='error'>" . $conn->error . "</p>";
-    }else{
-        echo "<p class='error'>Faltan datos por completar.</p>";
     }
-
 }
 
 $conn->close();
 
 ?>
-
 <a href="leerusuario.php">Regresar</a>
 
 </div>

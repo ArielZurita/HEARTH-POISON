@@ -8,181 +8,221 @@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <style>
-        body{
-            margin: 0;
-            padding: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background: linear-gradient(to right, #f8d7e3, #f3c4d6);
-        }
+body{
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0a0a0a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
-        .contenedor{
-            width: 400px;
-            margin: 50px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
-        }
+.contenedor{
+    width: 400px;
+    background: rgba(20,20,20,0.95);
+    padding: 40px;
+    border-radius: 10px;
+    border: 10px solid rgba(255, 75, 246, 0.83);
+    box-shadow: 0 0 30px rgba(0,0,0,.6);
+}
 
-        h2{
-            text-align: center;
-            color: #c2185b;
-        }
+h2{
+    text-align: center;
+    color: white;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
 
-        label{
-            color: #880e4f;
-            font-weight: bold;
-        }
+label{
+    display: block;
+    color: #d0d0d0;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 13px;
+}
 
-        input{
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-            outline: none;
-        }
+input{
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    outline: none;
+    transition: all .3s ease;
+}
 
-        input:focus{
-            border: 1px solid #e91e63;
-        }
+input:focus{
+    border-color: white;
+    background: rgba(255,255,255,0.08);
+}
 
-        button{
-            width: 100%;
-            padding: 12px;
-            border: none;
-            background: #e91e63;
-            color: white;
-            font-size: 16px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
+input::placeholder{
+    color: #888;
+}
 
-        button:hover{
-            background: #c2185b;
-        }
+button{
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all .3s ease;
+}
 
-        .error{
-            color: red;
-            font-size: 13px;
-            display: none;
-            margin-top: -10px;
-            margin-bottom: 10px;
-        }
+button:hover{
+    background: white;
+    color: black;
+}
+
+.error{
+    color: #ff6b6b;
+    font-size: 13px;
+    margin-top: -10px;
+    margin-bottom: 15px;
+    display: none;
+}
     </style>
 </head>
-<body>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido</title>
+    
+    <div class="capa"></div>
 
-    <div class="contenedor">
+   
+    <div class="tra">
 
-        <h2>Crear Usuario</h2>
+       <form action="registrousuario.php" method="post" id="CrearUsuario">
 
-        <form id="formulario" action="registrousuario.php" method="POST">
+    <h2>Bienvenido</h2>
 
-            <label>CI</label>
-            <input type="text" name="codigo" id="codigo">
-            <div class="error">Ingrese su CI</div>
+    <label>Carnet de Identidad</label>
+    <input type="text" placeholder="CARNET IDENTIDAD" name="CI" id="CI">
 
-            <label>Nombre</label>
-            <input type="text" name="nombre" id="nombre">
-            <div class="error">Ingrese el nombre</div>
+    <label>Nombre</label>
+    <input type="text" placeholder="NOMBRE(s)" name="Nombre" id="Nombre">
 
-            <label>Direccion</label>
-            <input type="text" name="descripcion" id="descripcion">
-            <div class="error">Ingrese la dirección</div>
+    <label>Dirección</label>
+    <input type="text" placeholder="DIRECCIÓN" name="Direccion" id="Direccion">
 
-            <label>Celular</label>
-            <input type="number" name="celular" id="celular">
-            <div class="error">Ingrese el número de celular</div>
+    <label>Número de Celular</label>
+    <input type="number" placeholder="NÚMERO DE CELULAR" name="Numero" id="Numero">
 
-            <label>Rol</label>
-            <input type="text" name="rol" id="rol">
-            <div class="error">Ingrese el rol</div>
+    <label>Rol</label>
+    <input type="text" placeholder="ROL" name="Rol" id="Rol">
 
-            <label>Estado</label>
-            <input type="text" name="estado" id="estado">
-            <div class="error">Ingrese el estado</div>
+    <label>Estado</label>
+    <input type="text" placeholder="ESTADO" name="Estado" id="Estado">
 
-            <button type="submit">Guardar Usuario</button>
+    <input class="button" type="submit" value="Registrar">
 
-        </form>
+</form>
 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+   
+    document.getElementById("CrearUsuario").addEventListener("submit", function(event) {
+        
+        event.preventDefault();
+
+        var a = document.getElementById("CI");
+        var b = document.getElementById("Nombre");
+        var c = document.getElementById("Direccion");
+        var d = document.getElementById("Numero");
+        var e = document.getElementById("Rol");
+        var f = document.getElementById("Estado");
+        
+        var ex = /^[0-9]*$/;
+        var expRegNombre = /^[a-zA-ZÑñÁáÉéÍíÓóÚúÜü\s]+$/;
+        var expRegMinuscula=/^[a-zÑñÁáÉéÍíÓóÚúÜü\s]+$/;
+
+       
+        function mostrarAlerta(mensaje, elemento) {
+            Swal.fire({
+                icon: 'error',
+                title: '¡Oops!',
+                text: mensaje,
+                confirmButtonColor: '#3085d6',
+                confirmButtonText: 'Entendido'
+            }).then(() => {
+                elemento.focus(); 
+            });
+        }
+
+   
+        if (a.value.trim() == "") {
+            mostrarAlerta("El campo Carnet de Identidad no puede ir vacío", a);
+            return;
+        }
+        if (!ex.exec(a.value)) {
+            mostrarAlerta("Introduce solo números en el Carnet de Identidad", a);
+            return;
+        }
+
+       
+        if (b.value.trim() == "") {
+            mostrarAlerta("El campo Nombre no puede ir vacío", b);
+            return;
+        }
+        if (!expRegNombre.exec(b.value)) {
+            mostrarAlerta("Introduce solo letras en el Nombre", b);
+            return;
+        }
+
+        
+        if (c.value.trim() == "") {
+            mostrarAlerta("El campo Dirección no puede ir vacío", c);
+            return;
+        }
+
+        
+        if (d.value.trim() == "") {
+            mostrarAlerta("El campo Número de Celular no puede ir vacío", d);
+            return;
+        }
+        if (!ex.exec(d.value)) {
+            mostrarAlerta("Introduce solo números en el Celular", d);
+            return;
+        }
+
+    
+        if (e.value.trim() == "") {
+            mostrarAlerta("El campo Rol no puede ir vacío", e);
+            return;
+        }
+         if (!expRegMinuscula.exec(e.value)) {
+            mostrarAlerta("Introduce solo minusculas en el Rol", e);
+            return;
+        }
+
+        if (f.value.trim() == "") {
+            mostrarAlerta("El campo Estado no puede ir vacío", f);
+            return;
+        }
+        if (!expRegNombre.exec(f.value)) {
+            mostrarAlerta("Introduce solo letras en el Estado", f);
+            return;
+        }
+
+       
+        this.submit();
+    });
+</script>
     </div>
 
-  <script>
-
-$(document).ready(function(){
-
-    $("#formulario").submit(function(e){
-
-        var codigo = $("#codigo").val();
-        var nombre = $("#nombre").val();
-        var descripcion = $("#descripcion").val();
-        var celular = $("#celular").val();
-        var rol = $("#rol").val();
-        var estado = $("#estado").val();
-
-        var validar = true;
-
-        if(codigo == ""){
-            $("#errorCodigo").show();
-            validar = false;
-        }else{
-            $("#errorCodigo").hide();
-        }
-
-        if(nombre == ""){
-            $("#errorNombre").show();
-            validar = false;
-        }else{
-            $("#errorNombre").hide();
-        }
-
-        if(descripcion == ""){
-            $("#errorDescripcion").show();
-            validar = false;
-        }else{
-            $("#errorDescripcion").hide();
-        }
-
-        if(celular == ""){
-            $("#errorCelular").show();
-            validar = false;
-        }else{
-            $("#errorCelular").hide();
-        }
-
-        if(rol == ""){
-            $("#errorRol").show();
-            validar = false;
-        }else{
-            $("#errorRol").hide();
-        }
-
-        if(estado == ""){
-            $("#errorEstado").show();
-            validar = false;
-        }else{
-            $("#errorEstado").hide();
-        }
-
-        if(stock == ""){
-            $("#errorStock").show();
-            validar = false;
-        }else{
-            $("#errorStock").hide();
-        }
-
-        if(validar == false){
-            e.preventDefault();
-        }
-
-    });
-
-});
-
-</script>
 
 </body>
 </html>
