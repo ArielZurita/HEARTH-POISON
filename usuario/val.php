@@ -28,7 +28,7 @@ if ($result && $result->num_rows > 0) {
     $rol = strtolower(trim($fila['rol']));
 
     if ($rol == 'administrador') {
-        header("Location: ../admin.php");
+        header("Location: ../administrador.php");
         exit();
     } 
     elseif ($rol == 'vendedor') {

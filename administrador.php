@@ -272,7 +272,7 @@ main{
 
         <span>Panel Administrativo</span>
 
-        <h1>Bienvenido, <?php echo $nombre; ?></h1>
+        <h1>Bienvenido/a, <?php echo $nombre; ?></h1>
 
         <p>
             Administra usuarios, productos y pedidos desde una plataforma
@@ -335,7 +335,7 @@ main{
                 relacionadas con las ventas.
             </p>
 
-            <a href="pedido/leerpedido.php" class="btn">
+            <a href="pedidos/leerpedido.php" class="btn">
                 Gestionar →
             </a>
 
