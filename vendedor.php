@@ -1,10 +1,15 @@
-```html
+```php
+<?php
+session_start();
+$nombre = $_SESSION['nombre'];
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panel de Vendedor | Hearth Poison</title>
+<title>Panel Administrativo | Hearth Poison</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
@@ -24,14 +29,13 @@ body{
     font-family:'Inter',sans-serif;
 }
 
-
-
 main{
     max-width:1400px;
     margin:140px auto 120px;
     padding:0 50px;
 }
 
+/* TITULO */
 
 .titulo{
     text-align:center;
@@ -54,21 +58,21 @@ main{
 }
 
 .titulo p{
-    max-width:650px;
+    max-width:700px;
     margin:20px auto 0;
     color:#a5a5a5;
     line-height:1.8;
 }
 
-
+/* PANEL */
 
 .panel{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
     gap:30px;
 }
 
-
+/* CARD */
 
 .card{
     background:
@@ -89,13 +93,16 @@ main{
     position:absolute;
     top:-50%;
     right:-50%;
+
     width:250px;
     height:250px;
 
     background:
-    radial-gradient(circle,
+    radial-gradient(
+    circle,
     rgba(122,39,53,.15),
-    transparent 70%);
+    transparent 70%
+    );
 }
 
 .card:hover{
@@ -108,19 +115,17 @@ main{
     0 0 40px rgba(122,39,53,.15);
 }
 
-
+/* ICONOS */
 
 .icono{
-    width:70px;
-    height:70px;
+    width:75px;
+    height:75px;
 
     display:flex;
     justify-content:center;
     align-items:center;
 
     border-radius:20px;
-
-    font-size:30px;
 
     background:
     linear-gradient(
@@ -132,7 +137,14 @@ main{
     margin-bottom:25px;
 }
 
+.icono img{
+    width:38px;
+    height:38px;
+    object-fit:contain;
+    filter:brightness(0) invert(1);
+}
 
+/* TEXTOS */
 
 .card h2{
     font-family:'Cormorant Garamond',serif;
@@ -147,12 +159,12 @@ main{
     margin-bottom:30px;
 }
 
-
+/* BOTON */
 
 .btn{
     display:inline-flex;
     align-items:center;
-    gap:10px;
+    justify-content:center;
 
     text-decoration:none;
     color:white;
@@ -178,6 +190,7 @@ main{
     0 12px 25px rgba(122,39,53,.35);
 }
 
+/* STATS */
 
 .stats{
     margin-top:80px;
@@ -189,6 +202,7 @@ main{
 
 .stat{
     background:#0d0d0d;
+
     border:1px solid rgba(255,255,255,.05);
     border-radius:22px;
 
@@ -198,7 +212,7 @@ main{
 
 .stat h3{
     font-family:'Cormorant Garamond',serif;
-    font-size:2.5rem;
+    font-size:2.3rem;
     margin-bottom:10px;
 }
 
@@ -206,7 +220,7 @@ main{
     color:#9e9e9e;
 }
 
-
+/* RESPONSIVE */
 
 @media(max-width:900px){
 
@@ -216,7 +230,7 @@ main{
     }
 
     .titulo h1{
-        font-size:3.4rem;
+        font-size:3.3rem;
     }
 
     .stats{
@@ -235,81 +249,74 @@ main{
 <main>
 
     <div class="titulo">
-        <span>Panel de vendedor</span>
-        <h1>Vendedor</h1>
+
+        <span>Panel Administrativo</span>
+
+        <h1>Bienvenido, <?php echo $nombre; ?></h1>
 
         <p>
-            Gestiona ventas, pedidos e inventario desde una plataforma
-            diseñada para mantener la experiencia premium de Hearth Poison.
+            Administra usuarios, productos y pedidos desde una plataforma
+            diseñada para mantener el estándar de lujo y exclusividad
+            de Hearth Poison.
         </p>
+
     </div>
 
     <div class="panel">
 
         <div class="card">
 
-            <div class="icono"><img src="imagenes/ventas.png" alt=""></div>
+            <div class="icono">
+                <img src="imagenes/agregar-usuario.png" alt="">
+            </div>
 
-            <h2>Ventas</h2>
+            <h2>Usuarios</h2>
 
             <p>
-                Registra nuevas ventas, genera facturas y administra
-                la información de tus clientes.
+                Gestiona cuentas, permisos y accesos de todos los usuarios
+                registrados dentro del sistema.
             </p>
 
-            <a href="#" class="btn">
-                Acceder →
+            <a href="usuario/leerusuario.php" class="btn">
+                Administrar →
             </a>
 
         </div>
 
         <div class="card">
 
-            <div class="icono"><img src="imagenes/inventario-disponible.png" alt=""></div>
+            <div class="icono">
+                <img src="imagenes/inventario-disponible.png" alt="">
+            </div>
 
-            <h2>Inventario</h2>
+            <h2>Productos</h2>
 
             <p>
-                Consulta existencias, disponibilidad de productos
-                y alertas de reposición.
+                Registra nuevas fragancias, actualiza información y controla
+                el inventario disponible.
             </p>
 
             <a href="productos/leerproducto.php" class="btn">
-                Ver stock →
+                Ver Catálogo →
             </a>
 
         </div>
 
         <div class="card">
 
-            <div class="icono"><img src="imagenes/entrega-de-pedidos.png" alt=""></div>
+            <div class="icono">
+                <img src="imagenes/entrega-de-pedidos.png" alt="">
+            </div>
 
             <h2>Pedidos</h2>
 
             <p>
-                Supervisa pedidos pendientes, en preparación
-                y entregas realizadas.
+                Supervisa pedidos pendientes, entregados y operaciones
+                relacionadas con las ventas.
             </p>
 
-            <a href="#" class="btn">
-                Nuevo Pedido →
-            </a>
-
-        </div>
-
-        <div class="card">
-
-            <div class="icono"><img src="imagenes/analitica.png" alt=""></div>
-
-            <h2>Reportes</h2>
-
-            <p>
-                Analiza ventas, ingresos y rendimiento
-                comercial de manera rápida.
-            </p>
-
-            <a href="#" class="btn">
-                Ver reportes →
+            <a href="pedido/leerpedido.php" class="btn">
+                Gestionar →
             </a>
 
         </div>
@@ -319,18 +326,18 @@ main{
     <div class="stats">
 
         <div class="stat">
-            <h3>24/7</h3>
-            <p>Acceso al sistema</p>
+            <h3>Usuarios</h3>
+            <p>Administración de cuentas y permisos.</p>
         </div>
 
         <div class="stat">
-            <h3>100%</h3>
-            <p>Control de inventario</p>
+            <h3>Productos</h3>
+            <p>Gestión completa del catálogo de fragancias.</p>
         </div>
 
         <div class="stat">
-            <h3>∞</h3>
-            <p>Gestión eficiente</p>
+            <h3>Pedidos</h3>
+            <p>Control y seguimiento de operaciones.</p>
         </div>
 
     </div>

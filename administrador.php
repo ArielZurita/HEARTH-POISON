@@ -1,12 +1,17 @@
-```html
+
+<?php
+session_start();
+$nombre = $_SESSION['nombre'];
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panel Hearth Poison</title>
+<title>Panel Administrativo | Hearth Poison</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 
@@ -17,176 +22,215 @@
 }
 
 body{
-    background:#050505;
-    color:white;
+    background:
+    radial-gradient(circle at top right,#1a1113 0%,#050505 45%),
+    #050505;
+    color:#fff;
     font-family:'Inter',sans-serif;
 }
 
-/* HEADER */
-
-.panel-header{
-    text-align:center;
-    padding:100px 20px 60px;
+main{
+    max-width:1400px;
+    margin:140px auto 120px;
+    padding:0 50px;
 }
 
-.panel-header h1{
+/* TITULO */
+
+.titulo{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.titulo span{
+    color:#8d8d8d;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    font-size:.8rem;
+}
+
+.titulo h1{
     font-family:'Cormorant Garamond',serif;
     font-size:5rem;
     font-weight:500;
+    margin-top:10px;
     letter-spacing:2px;
 }
 
-.panel-header p{
-    margin-top:10px;
-    color:#9a9a9a;
-    text-transform:uppercase;
-    letter-spacing:4px;
-    font-size:.85rem;
+.titulo p{
+    max-width:700px;
+    margin:20px auto 0;
+    color:#a5a5a5;
+    line-height:1.8;
 }
 
-/* CARDS */
+/* PANEL */
 
-nav{
-    max-width:1400px;
-    margin:auto;
-    padding:0 50px;
+.panel{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:35px;
+    gap:30px;
 }
 
+/* CARD */
+
 .card{
-    background:linear-gradient(180deg,#111,#080808);
-    border:1px solid rgba(255,255,255,.05);
+    background:
+    linear-gradient(180deg,#111,#090909);
+
+    border:1px solid rgba(255,255,255,.06);
     border-radius:30px;
+
+    padding:35px;
+
+    transition:.45s;
+    position:relative;
     overflow:hidden;
-    transition:.4s;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    top:-50%;
+    right:-50%;
+
+    width:250px;
+    height:250px;
+
+    background:
+    radial-gradient(
+    circle,
+    rgba(122,39,53,.15),
+    transparent 70%
+    );
 }
 
 .card:hover{
     transform:translateY(-10px);
-    border-color:#742332;
+
+    border-color:#7a2735;
+
     box-shadow:
-    0 20px 50px rgba(0,0,0,.5),
-    0 0 30px rgba(116,35,50,.2);
+    0 25px 60px rgba(0,0,0,.55),
+    0 0 40px rgba(122,39,53,.15);
 }
 
-/* HERO DE LA CARD */
+/* ICONOS */
 
-.card-top{
-    height:220px;
+.icono{
+    width:75px;
+    height:75px;
+
     display:flex;
     justify-content:center;
     align-items:center;
 
+    border-radius:20px;
+
     background:
-    radial-gradient(circle at center,
-    rgba(116,35,50,.25),
-    transparent 70%),
-    #0a0a0a;
+    linear-gradient(
+    135deg,
+    #7a2735,
+    #331116
+    );
 
-    border-bottom:1px solid rgba(255,255,255,.05);
+    margin-bottom:25px;
 }
 
-.card-top span{
-    font-family:'Cormorant Garamond',serif;
-    font-size:6rem;
-    color:rgba(255,255,255,.9);
+.icono img{
+    width:38px;
+    height:38px;
+    object-fit:contain;
+    filter:brightness(0) invert(1);
 }
 
-/* CONTENIDO */
+/* TEXTOS */
 
-.card h3{
+.card h2{
     font-family:'Cormorant Garamond',serif;
-    font-size:2rem;
+    font-size:2.2rem;
     font-weight:500;
-    padding:25px 30px 15px;
-}
-
-.card a{
-    display:block;
-    text-decoration:none;
-    color:#b5b5b5;
-    padding:12px 30px;
-    transition:.3s;
-}
-
-.card a:hover{
-    color:white;
-    padding-left:40px;
-}
-
-/* PANEL INFO */
-
-section{
-    max-width:1200px;
-    margin:100px auto;
-    padding:80px 60px;
-    border-radius:30px;
-    background:linear-gradient(180deg,#111,#080808);
-    border:1px solid rgba(255,255,255,.05);
-    text-align:center;
-}
-
-section h2{
-    font-family:'Cormorant Garamond',serif;
-    font-size:4rem;
-    font-weight:400;
     margin-bottom:15px;
 }
 
-section p{
-    max-width:700px;
-    margin:auto;
-    color:#a6a6a6;
+.card p{
+    color:#a3a3a3;
     line-height:1.9;
+    margin-bottom:30px;
 }
 
-/* MINI STATS */
+/* BOTON */
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    text-decoration:none;
+    color:white;
+
+    padding:14px 26px;
+
+    border-radius:14px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #7a2735,
+    #4d1922
+    );
+
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 12px 25px rgba(122,39,53,.35);
+}
+
+/* STATS */
 
 .stats{
-    margin-top:50px;
+    margin-top:80px;
+
     display:grid;
     grid-template-columns:repeat(3,1fr);
     gap:20px;
 }
 
 .stat{
-    padding:30px;
     background:#0d0d0d;
-    border-radius:20px;
+
     border:1px solid rgba(255,255,255,.05);
+    border-radius:22px;
+
+    padding:30px;
+    text-align:center;
 }
 
-.stat h4{
+.stat h3{
     font-family:'Cormorant Garamond',serif;
-    font-size:2rem;
+    font-size:2.3rem;
     margin-bottom:10px;
 }
 
 .stat p{
-    font-size:.9rem;
+    color:#9e9e9e;
 }
 
 /* RESPONSIVE */
 
 @media(max-width:900px){
 
-    .panel-header h1{
-        font-size:3.5rem;
-    }
-
-    nav{
+    main{
         padding:0 20px;
+        margin-top:120px;
     }
 
-    section{
-        margin:70px 20px;
-        padding:50px 25px;
-    }
-
-    section h2{
-        font-size:2.8rem;
+    .titulo h1{
+        font-size:3.3rem;
     }
 
     .stats{
@@ -202,87 +246,106 @@ section p{
 
 <?php include 'header.php'; ?>
 
-<div class="panel-header">
-    <h1>HEARTH POISON</h1>
-    <p>Panel Administrativo</p>
-</div>
+<main>
 
-<nav>
+    <div class="titulo">
 
-    <div class="card">
+        <span>Panel Administrativo</span>
 
-        <div class="card-top">
-            <span>U</span>
-        </div>
+        <h1>Bienvenido, <?php echo $nombre; ?></h1>
 
-        <h3>Administración de Usuarios</h3>
-
-        <a href="usuario/crearusuario.php">→ Registrar Usuario</a>
-        <a href="">→ Eliminar Usuario</a>
+        <p>
+            Administra usuarios, productos y pedidos desde una plataforma
+            diseñada para mantener el estándar de lujo y exclusividad
+            de Hearth Poison.
+        </p>
 
     </div>
 
-    <div class="card">
+    <div class="panel">
 
-        <div class="card-top">
-            <span>R</span>
+        <div class="card">
+
+            <div class="icono">
+                <img src="imagenes/agregar-usuario.png" alt="">
+            </div>
+
+            <h2>Usuarios</h2>
+
+            <p>
+                Gestiona cuentas, permisos y accesos de todos los usuarios
+                registrados dentro del sistema.
+            </p>
+
+            <a href="usuario/leerusuario.php" class="btn">
+                Administrar →
+            </a>
+
         </div>
 
-        <h3>Control de Accesos</h3>
+        <div class="card">
 
-        <a href="">→ Gestionar Roles</a>
-        <a href="usuario/leerusuario.php">→ Ver Usuarios</a>
+            <div class="icono">
+                <img src="imagenes/inventario-disponible.png" alt="">
+            </div>
 
-    </div>
+            <h2>Productos</h2>
 
-    <div class="card">
+            <p>
+                Registra nuevas fragancias, actualiza información y controla
+                el inventario disponible.
+            </p>
 
-        <div class="card-top">
-            <span>P</span>
+            <a href="productos/leerproducto.php" class="btn">
+                Ver Catálogo →
+            </a>
+
         </div>
 
-        <h3>Catálogo de Fragancias</h3>
+        <div class="card">
 
-        <a href="productos/crearproducto.php">→ Registrar Producto</a>
-        <a href="productos/leerproducto.php">→ Ver Productos</a>
+            <div class="icono">
+                <img src="imagenes/entrega-de-pedidos.png" alt="">
+            </div>
+
+            <h2>Pedidos</h2>
+
+            <p>
+                Supervisa pedidos pendientes, entregados y operaciones
+                relacionadas con las ventas.
+            </p>
+
+            <a href="pedido/leerpedido.php" class="btn">
+                Gestionar →
+            </a>
+
+        </div>
 
     </div>
-
-</nav>
-
-<section>
-
-    <h2>Panel de Control</h2>
-
-    <p>
-        Administra usuarios, productos y operaciones de Hearth Poison
-        desde una plataforma diseñada para mantener el control total
-        de la experiencia de lujo de la marca.
-    </p>
 
     <div class="stats">
 
         <div class="stat">
-            <h4>Usuarios</h4>
-            <p>Gestión completa de cuentas y accesos.</p>
+            <h3>Usuarios</h3>
+            <p>Administración de cuentas y permisos.</p>
         </div>
 
         <div class="stat">
-            <h4>Productos</h4>
-            <p>Administración del catálogo de fragancias.</p>
+            <h3>Productos</h3>
+            <p>Gestión completa del catálogo de fragancias.</p>
         </div>
 
         <div class="stat">
-            <h4>Sistema</h4>
-            <p>Control centralizado de operaciones.</p>
+            <h3>Pedidos</h3>
+            <p>Control y seguimiento de operaciones.</p>
         </div>
 
     </div>
 
-</section>
+</main>
 
 <?php include 'footer.php'; ?>
 
 </body>
 </html>
-```
+
