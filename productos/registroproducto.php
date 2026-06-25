@@ -22,6 +22,7 @@ VALUES ('$codigo','$nombre','$precio', '$descripcion', '$stock', '$costo' )";
 
 if($conn->query($sql) == TRUE){
     echo "Nuevo producto creado.";
+    header("Location: leerproducto.php");
 }
 else{
     echo"Error: ".$sql. "". $conn->error;

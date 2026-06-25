@@ -19,5 +19,6 @@
     $sql = "UPDATE productos SET codigo = '$codigo', nombre = '$nombre', precio = '$precio', descripcion = '$descripcion', stock = '$stock', costo = '$costo' WHERE codigo = $codigo";
     if($conexion -> query($sql) == TRUE ){
         echo "El producto se actualizo: ";
+        
     }
     ?>

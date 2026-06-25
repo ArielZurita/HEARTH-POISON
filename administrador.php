@@ -35,7 +35,6 @@ main{
     padding:0 50px;
 }
 
-/* TITULO */
 
 .titulo{
     text-align:center;
@@ -64,7 +63,7 @@ main{
     line-height:1.8;
 }
 
-/* PANEL */
+
 
 .panel{
     display:grid;
@@ -72,7 +71,7 @@ main{
     gap:30px;
 }
 
-/* CARD */
+
 
 .card{
     background:
@@ -115,7 +114,7 @@ main{
     0 0 40px rgba(122,39,53,.15);
 }
 
-/* ICONOS */
+
 
 .icono{
     width:75px;
@@ -144,7 +143,7 @@ main{
     filter:brightness(0) invert(1);
 }
 
-/* TEXTOS */
+
 
 .card h2{
     font-family:'Cormorant Garamond',serif;
@@ -159,7 +158,6 @@ main{
     margin-bottom:30px;
 }
 
-/* BOTON */
 
 .btn{
     display:inline-flex;
@@ -190,37 +188,8 @@ main{
     0 12px 25px rgba(122,39,53,.35);
 }
 
-/* STATS */
 
-.stats{
-    margin-top:80px;
 
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-}
-
-.stat{
-    background:#0d0d0d;
-
-    border:1px solid rgba(255,255,255,.05);
-    border-radius:22px;
-
-    padding:30px;
-    text-align:center;
-}
-
-.stat h3{
-    font-family:'Cormorant Garamond',serif;
-    font-size:2.3rem;
-    margin-bottom:10px;
-}
-
-.stat p{
-    color:#9e9e9e;
-}
-
-/* RESPONSIVE */
 
 @media(max-width:900px){
 
@@ -238,6 +207,53 @@ main{
     }
 
 }
+.cerrar{
+    position:fixed;
+    top:30px;
+    right:30px;
+    z-index:9999;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    text-decoration:none;
+    color:#fff;
+
+    padding:12px 20px;
+
+    border-radius:14px;
+
+    background:linear-gradient(
+    135deg,
+    #7a2735,
+    #4d1922
+    );
+
+    transition:.3s;
+
+    box-shadow:
+    0 10px 25px rgba(122,39,53,.25);
+}
+
+.cerrar:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 15px 30px rgba(122,39,53,.4);
+}
+
+.cerrar img{
+    width:20px;
+    height:20px;
+    object-fit:contain;
+}
+
+.cerrar span{
+    font-size:.8rem;
+    letter-spacing:1px;
+    font-weight:500;
+}
 
 </style>
 </head>
@@ -245,6 +261,10 @@ main{
 <body>
 
 <?php include 'header.php'; ?>
+<a href="usuario/cerrarsesion.php" class="cerrar">
+    <img src="imagenes/cerrar.png" alt="Cerrar Sesión">
+    <span>Cerrar Sesión</span>
+</a>
 
 <main>
 
@@ -320,29 +340,11 @@ main{
             </a>
 
         </div>
+        
 
     </div>
 
-    <div class="stats">
 
-        <div class="stat">
-            <h3>Usuarios</h3>
-            <p>Administración de cuentas y permisos.</p>
-        </div>
-
-        <div class="stat">
-            <h3>Productos</h3>
-            <p>Gestión completa del catálogo de fragancias.</p>
-        </div>
-
-        <div class="stat">
-            <h3>Pedidos</h3>
-            <p>Control y seguimiento de operaciones.</p>
-        </div>
-
-    </div>
-
-</main>
 
 <?php include 'footer.php'; ?>
 

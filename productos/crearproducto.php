@@ -1,85 +1,118 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Registro de Perfumes</title>
+<meta charset="UTF-8">
+<title>Registro de Productos</title>
 
-    <script src="https://code.jquery.com/jquery-3.6.3.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.js"></script>
 
-    <style>
-        body{
-            margin: 0;
-            padding: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background: linear-gradient(to right, #f8d7e3, #f3c4d6);
-        }
+<style>
 
-        .contenedor{
-            width: 400px;
-            margin: 50px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
-        }
 
-        h2{
-            text-align: center;
-            color: #c2185b;
-        }
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
 
-        label{
-            color: #880e4f;
-            font-weight: bold;
-        }
+body{
+    background: #090909;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
 
-        input{
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-            outline: none;
-        }
 
-        input:focus{
-            border: 1px solid #e91e63;
-        }
+.contenedor{
+    width: 420px;
+    background: #0f0f0f;
+    border: 1px solid #1a1a1a;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
 
-        button{
-            width: 100%;
-            padding: 12px;
-            border: none;
-            background: #e91e63;
-            color: white;
-            font-size: 16px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
+h2{
+    text-align: center;
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
 
-        button:hover{
-            background: #c2185b;
-        }
+label{
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 6px;
+}
 
-        .error{
-            color: red;
-            font-size: 13px;
-            display: none;
-            margin-top: -10px;
-            margin-bottom: 10px;
-        }
-    </style>
+
+input{
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    background: transparent;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+input:focus{
+    border-color: #fff;
+}
+
+
+.error{
+    color: #ff4d4d;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: -12px;
+    margin-bottom: 10px;
+    display: none;
+}
+
+
+button{
+    width: 100%;
+    padding: 14px;
+    background: #fff;
+    color: #000;
+    border: none;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.4s ease;
+    margin-top: 10px;
+}
+
+button:hover{
+    background: #000;
+    color: #fff;
+    border: 1px solid #fff;
+}
+
+</style>
 </head>
+
 <body>
 
 <div class="contenedor">
 
     <h2>Crear Producto</h2>
 
-    <form id="formulario" action="" method="POST">
+    <form action="registroproducto.php" id="formulario" method="POST">
 
         <label>Código</label>
         <input type="text" name="codigo" id="codigo">
@@ -105,7 +138,7 @@
         <input type="number" name="stock" id="stock">
         <div class="error" id="errorStock">Ingrese el stock</div>
 
-        <button type="submit">Guardar Perfume</button>
+        <button type="submit">Guardar Producto</button>
 
     </form>
 
@@ -117,58 +150,41 @@ $(document).ready(function(){
 
     $("#formulario").submit(function(e){
 
-        var codigo = $("#codigo").val();
-        var nombre = $("#nombre").val();
-        var descripcion = $("#descripcion").val();
-        var precio = $("#precio").val();
-        var costo = $("#costo").val();
-        var stock = $("#stock").val();
+        let validar = true;
 
-        var validar = true;
+        $(".error").hide();
 
-        if(codigo == ""){
+        if($("#codigo").val() === ""){
             $("#errorCodigo").show();
             validar = false;
-        }else{
-            $("#errorCodigo").hide();
         }
 
-        if(nombre == ""){
+        if($("#nombre").val() === ""){
             $("#errorNombre").show();
             validar = false;
-        }else{
-            $("#errorNombre").hide();
         }
 
-        if(descripcion == ""){
+        if($("#descripcion").val() === ""){
             $("#errorDescripcion").show();
             validar = false;
-        }else{
-            $("#errorDescripcion").hide();
         }
 
-        if(precio == ""){
+        if($("#precio").val() === ""){
             $("#errorPrecio").show();
             validar = false;
-        }else{
-            $("#errorPrecio").hide();
         }
 
-        if(costo == ""){
+        if($("#costo").val() === ""){
             $("#errorCosto").show();
             validar = false;
-        }else{
-            $("#errorCosto").hide();
         }
 
-        if(stock == ""){
+        if($("#stock").val() === ""){
             $("#errorStock").show();
             validar = false;
-        }else{
-            $("#errorStock").hide();
         }
 
-        if(validar == false){
+        if(!validar){
             e.preventDefault();
         }
 
