@@ -35,7 +35,7 @@ $nombre = $_SESSION['nombre'];
 <label>Estado:</label>
 <input type="text" placeholder="ESTADO" name="Estado" id="Estado" >
 <label>Nombre Vendedor:</label>
-<input type="text" placeholder="NOMBRE DE VENDEDOR" name="NombreVendedor" id="NombreVendedor" value="<?php echo $nombre; ?>"readonly>
+<input type="text" placeholder="NOMBRE DE VENDEDOR" name="nombre_vendedor" id="nombre_vendedor" value="<?php echo $nombre; ?>"readonly>
 <input class="buttom" type="submit" value="Registrar">
 
 </form>

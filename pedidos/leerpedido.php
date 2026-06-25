@@ -49,7 +49,7 @@ if ($resultado->num_rows > 0){
         <td>".$fila['Nombre']."</td>
         <td>".$fila['Fecha']."</td>
         <td>".$fila['Estado']."</td>
-        <td>".$fila['NombreVendedor']."</td>
+        <td>".$fila['nombre_vendedor']."</td>
 
         <td>
             <a href='actualizarpedido.php?id=$id'>
