@@ -128,7 +128,7 @@ button:hover{
 </head>
 
 <body>
-
+<?php include '../header.php'; ?>
 <div class="contenedor">
 
 <h2>Editar Producto</h2>

@@ -257,7 +257,7 @@ main{
 
 <?php include 'header.php'; ?>
 <a href="usuario/cerrarsesion.php" class="cerrar">
-    <img src="imagenes/cerrar.png" alt="Cerrar Sesión">
+    <img src="imagenes/cerrar.png" alt="">
     <span>Cerrar Sesión</span>
 </a>
 <main>
@@ -319,7 +319,7 @@ main{
                 y entregas realizadas.
             </p>
 
-            <a href="#" class="btn">
+            <a href="pedidos/crearpedido.php" class="btn">
                 Nuevo Pedido →
             </a>
 

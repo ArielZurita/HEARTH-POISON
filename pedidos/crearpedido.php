@@ -9,14 +9,108 @@ $nombre = $_SESSION['nombre'];
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NUEVO PEDIDO</title>
-   <link rel="stylesheet" href="../Usuarios/estiloscrear.css">   
+   
+   <style>
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+body{
+    background: #090909;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+
+.contenedor{
+    width: 420px;
+    background: #0f0f0f;
+    border: 1px solid #1a1a1a;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+h2{
+    text-align: center;
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+label{
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 6px;
+}
+
+
+input{
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    background: transparent;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+input:focus{
+    border-color: #fff;
+}
+
+
+.error{
+    color: #ff4d4d;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: -12px;
+    margin-bottom: 10px;
+    display: none;
+}
+
+
+button{
+    width: 100%;
+    padding: 14px;
+    background: #fff;
+    color: #000;
+    border: none;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.4s ease;
+    margin-top: 10px;
+}
+
+button:hover{
+    background: #000;
+    color: #fff;
+    border: 1px solid #fff;
+}
+
+</style>   
 </head>
 <body>
  <?php include '../header.php'; ?>
-  <video autoplay muted loop>
-    <source src="../imagenes/vdapplepie.mp4" type="video/mp4">
 
-</video>
 
 <div class="capa"></div>
 

@@ -120,7 +120,7 @@ h2{
 </head>
 
 <body>
-
+<?php include '../header.php'; ?>
 <div class="principal">
 
 <h2>Detalle Producto</h2>
