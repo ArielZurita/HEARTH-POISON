@@ -204,7 +204,7 @@ a{
 
 
             <td>
-                <form action="agregarCarrito.php" method="post" class="form-agregar">
+                <form action="agregarcarrito.php" method="post" class="form-agregar">
 
                     <input type="hidden" name="codigo" value="<?php echo $fila['codigo']; ?>">
                     <input type="hidden" name="idpedido" value="<?php echo $id_pedido; ?>">
@@ -230,7 +230,7 @@ a{
     </table>
 
     <div class="boton-centro">
-        <a href="../Pedidos/crearpedido.php">
+        <a href="../pedidos/crearpedido.php">
             <button class="nuevo">
                 Generar Nuevo Pedido
             </button>

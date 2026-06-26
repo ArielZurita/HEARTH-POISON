@@ -28,8 +28,9 @@ Duración: Prolongada con una presencia elegante y equilibrada.
             <p class="precio">
                 Bs.700
             </p>
-            <button>Añadir al carrito</button>
-        </section>
+            <a href="../pedidos/crearpedido.php">
+                <button>Añadir al carrito</button>
+            </a>         </section>
     </section>
     <?php include '../footer.php'; ?>
 </body>

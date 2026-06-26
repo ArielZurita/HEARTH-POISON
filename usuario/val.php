@@ -38,14 +38,14 @@ if ($result && $result->num_rows > 0) {
     else {
         echo "<script>
                 alert('Rol no reconocido.');
-                window.location.href='../paginasesion.php';
+                window.location.href='crearusuario.php';
               </script>";
     }
 
 } else {
     echo "<script>
             alert('Nombre o CI incorrectos');
-            window.location.href='../paginasesion.php';
+            window.location.href='paginasesion.php';
           </script>";
 }
 

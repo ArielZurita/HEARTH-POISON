@@ -28,7 +28,7 @@
                         <div class="brand">Giorgio Armani</div>
                         <h3>Acqua Di Gio</h3>
                         <div class="precio">Bs. 550</div>
-                        <button class="btn-add">Añadir al Carrito</button>
+                        <button class="btn-add" onclick="window.location.href='carrito/miCarrito.php'">Añadir al Carrito</button>
                     </div>
                 </div>
                 </a>
@@ -41,7 +41,7 @@
                         <div class="brand">Versace</div>
                         <h3>Versace Eros</h3>
                         <div class="precio">Bs. 650</div>
-                        <button class="btn-add">Añadir al Carrito</button>
+                        <button class="btn-add" onclick="window.location.href='carrito/miCarrito.php'">Añadir al Carrito</button>
                     </div>
                 </div>
                 </a>
@@ -54,7 +54,7 @@
                         <div class="brand">Jean Paul Gaultier</div>
                         <h3>Le Beau Paradise</h3>
                         <div class="precio">Bs. 700</div>
-                        <button class="btn-add">Añadir al Carrito</button>
+                        <button class="btn-add" onclick="window.location.href='carrito/miCarrito.php'">Añadir al Carrito</button>
                     </div>
                 </div>
                 </a>
@@ -67,7 +67,7 @@
                         <div class="brand">Chanel</div>
                         <h3>Bleu De Chanel</h3>
                         <div class="precio">Bs. 980</div>
-                        <button class="btn-add">Añadir al Carrito</button>
+                        <button class="btn-add" onclick="window.location.href='carrito/miCarrito.php'">Añadir al Carrito</button>
                     </div>
                 </div>
                 </a>
@@ -80,7 +80,7 @@
                         <div class="brand">Tom Ford</div>
                         <h3>Noir Extreme</h3>
                         <div class="precio">Bs. 1,200</div>
-                        <button class="btn-add">Añadir al Carrito</button>
+                        <button class="btn-add" onclick="window.location.href='carrito/miCarrito.php'">Añadir al Carrito</button>
                     </div>
                 </div>
                 </a>
@@ -93,7 +93,7 @@
                         <div class="brand">Dior</div>
                         <h3>Sauvage Elixir</h3>
                         <div class="precio">Bs. 1,100</div>
-                        <button class="btn-add">Añadir al Carrito</button>
+                        <button class="btn-add" onclick="window.location.href='carrito/miCarrito.php'">Añadir al Carrito</button>
                     </div>
                 </div>
                 </a>
@@ -106,7 +106,7 @@
                         <div class="brand">Tom Ford</div>
                         <h3>Oud Wood Privée</h3>
                         <div class="precio">Bs. 1,800</div>
-                        <button class="btn-add">Añadir al Carrito</button>
+                        <button class="btn-add" onclick="window.location.href='carrito/miCarrito.php'">Añadir al Carrito</button>
                     </div>
                 </div>
                 </a>
@@ -119,7 +119,7 @@
                         <div class="brand">Creed</div>
                         <h3>Aventus Heritage</h3>
                         <div class="precio">Bs. 2,100</div>
-                        <button class="btn-add">Añadir al Carrito</button>
+                        <button class="btn-add" onclick="window.location.href='carrito/miCarrito.php'">Añadir al Carrito</button>
                     </div>
                 </div>
                 </a>
@@ -132,7 +132,7 @@
                         <div class="brand">Yves Saint Laurent</div>
                         <h3>Libre Intense</h3>
                         <div class="precio">Bs. 890</div>
-                        <button class="btn-add">Añadir al Carrito</button>
+                        <button class="btn-add" onclick="window.location.href='carrito/miCarrito.php'">Añadir al Carrito</button>
                     </div>
                 </div>
                 </a>
@@ -145,7 +145,7 @@
                         <div class="brand">Amouage</div>
                         <h3>Interlude Man</h3>
                         <div class="precio">Bs. 1,950</div>
-                        <button class="btn-add">Añadir al Carrito</button>
+                        <button class="btn-add" onclick="window.location.href='carrito/miCarrito.php'">Añadir al Carrito</button>
                     </div>
                 </div>
                  </a>
@@ -158,7 +158,7 @@
                         <div class="brand">Maison Francis</div>
                         <h3>Baccarat Rouge 540</h3>
                         <div class="precio">Bs. 2,400</div>
-                        <button class="btn-add">Añadir al Carrito</button>
+                        <button class="btn-add" onclick="window.location.href='carrito/miCarrito.php'">Añadir al Carrito</button>
                     </div>
                 </div>
                 </a>
@@ -171,7 +171,7 @@
                         <div class="brand">Dolce & Gabbana</div>
                         <h3>Light Blue Forever</h3>
                         <div class="precio">Bs. 680</div>
-                        <button class="btn-add">Añadir al Carrito</button>
+                        <button class="btn-add" onclick="window.location.href='carrito/miCarrito.php'">Añadir al Carrito</button>
                     </div>
                 </div>
                 </a>

@@ -9,19 +9,45 @@ if ($conn->connect_error) {
     die("Error de conexión: " . $conn->connect_error);
 }
 
+/* ACTUALIZAR */
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+    $codigo = $_POST['codigo'];
+    $nombre = $_POST['nombre'];
+    $descripcion = $_POST['descripcion'];
+    $precio = $_POST['precio'];
+    $costo = $_POST['costo'];
+    $stock = $_POST['stock'];
+
+    $sql = "UPDATE productos 
+            SET nombre='$nombre',
+                descripcion='$descripcion',
+                precio='$precio',
+                costo='$costo',
+                stock='$stock'
+            WHERE codigo='$codigo'";
+
+    if($conn->query($sql) === TRUE){
+        echo "<script>alert('Producto actualizado correctamente'); window.location='leerproducto.php';</script>";
+        exit();
+    } else {
+        echo "Error al actualizar: " . $conn->error;
+    }
+}
+
+/* MOSTRAR DATOS EN EL FORMULARIO */
 $codigo = $_GET['codigo'];
 
 $sql = "SELECT * FROM productos WHERE codigo='$codigo'";
 $resultado = $conn->query($sql);
 
 if ($resultado->num_rows > 0) {
-    while ($fila = $resultado->fetch_assoc()) {
-        $nombre = $fila['nombre'];
-        $precio = $fila['precio'];
-        $descripcion = $fila['descripcion'];
-        $stock = $fila['stock'];
-        $costo = $fila['costo'];
-    }
+    $fila = $resultado->fetch_assoc();
+    $codigo = $fila['codigo'];
+    $nombre = $fila['nombre'];
+    $precio = $fila['precio'];
+    $descripcion = $fila['descripcion'];
+    $stock = $fila['stock'];
+    $costo = $fila['costo'];
 }
 ?>
 
@@ -29,13 +55,11 @@ if ($resultado->num_rows > 0) {
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Registro de Productos</title>
+<title>Editar Producto</title>
 
 <script src="https://code.jquery.com/jquery-3.6.3.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.js"></script>
 
 <style>
-
 *{
     margin: 0;
     padding: 0;
@@ -123,12 +147,10 @@ button:hover{
     color: #fff;
     border: 1px solid #fff;
 }
-
 </style>
 </head>
 
 <body>
-<?php include '../header.php'; ?>
 <div class="contenedor">
 
 <h2>Editar Producto</h2>
@@ -136,7 +158,7 @@ button:hover{
 <form id="formulario" method="POST">
 
 <label>Código</label>
-<input type="text" name="codigo" id="codigo" value="<?php echo $codigo; ?>">
+<input type="text" name="codigo" id="codigo" value="<?php echo $codigo; ?>" readonly>
 <div class="error" id="errorCodigo">Ingrese el código</div>
 
 <label>Nombre</label>
@@ -166,53 +188,49 @@ button:hover{
 </div>
 
 <script>
-
 $(document).ready(function(){
 
 $("#formulario").submit(function(e){
 
-let validar = true;
+    var validar = true;
+    $(".error").hide();
 
-$(".error").hide();
+    if($("#codigo").val() === ""){
+        $("#errorCodigo").show();
+        validar = false;
+    }
 
-if($("#codigo").val() === ""){
-$("#errorCodigo").show();
-validar = false;
-}
+    if($("#nombre").val() === ""){
+        $("#errorNombre").show();
+        validar = false;
+    }
 
-if($("#nombre").val() === ""){
-$("#errorNombre").show();
-validar = false;
-}
+    if($("#descripcion").val() === ""){
+        $("#errorDescripcion").show();
+        validar = false;
+    }
 
-if($("#descripcion").val() === ""){
-$("#errorDescripcion").show();
-validar = false;
-}
+    if($("#precio").val() === ""){
+        $("#errorPrecio").show();
+        validar = false;
+    }
 
-if($("#precio").val() === ""){
-$("#errorPrecio").show();
-validar = false;
-}
+    if($("#costo").val() === ""){
+        $("#errorCosto").show();
+        validar = false;
+    }
 
-if($("#costo").val() === ""){
-$("#errorCosto").show();
-validar = false;
-}
+    if($("#stock").val() === ""){
+        $("#errorStock").show();
+        validar = false;
+    }
 
-if($("#stock").val() === ""){
-$("#errorStock").show();
-validar = false;
-}
-
-if(!validar){
-e.preventDefault();
-}
-
+    if(!validar){
+        e.preventDefault();
+    }
 });
 
 });
-
 </script>
 
 </body>

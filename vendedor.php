@@ -278,15 +278,15 @@ main{
 
             <div class="icono"><img src="imagenes/ventas.png" alt=""></div>
 
-            <h2>Ventas</h2>
+            <h2>Ventas hoy</h2>
 
             <p>
                 Registra nuevas ventas, genera facturas y administra
                 la información de tus clientes.
             </p>
 
-            <a href="#" class="btn">
-                Acceder →
+            <a href="pedidos/leerpedido.php" class="btn">
+                Pedidos →
             </a>
 
         </div>
@@ -320,7 +320,7 @@ main{
             </p>
 
             <a href="pedidos/crearpedido.php" class="btn">
-                Nuevo Pedido →
+                Nuevos Pedidos →
             </a>
 
         </div>

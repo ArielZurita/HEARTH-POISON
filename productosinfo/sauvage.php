@@ -28,8 +28,9 @@ Duración: Muy prolongada, con una proyección fuerte y una presencia imponente.
             <p class="precio">
                 Bs.1100
             </p>
-            <button>Añadir al carrito</button>
-        </section>
+            <a href="../pedidos/crearpedido.php">
+                <button>Añadir al carrito</button>
+            </a>      </section>
     </section>
     <?php include '../footer.php'; ?>
 </body>

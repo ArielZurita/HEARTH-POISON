@@ -192,7 +192,7 @@ if($resultado){
 }
 ?>
 
-    <a class="boton" href="leerusuario.php">Volver</a>
+    <a class="boton" href="paginasesion.php">Volver</a>
 
 </div>
 

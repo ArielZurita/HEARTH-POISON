@@ -194,7 +194,7 @@ echo "<table class='tabla-estilo'>";
 
 echo "
 <tr>
-    <th>Código</th>
+    <th>COdigo</th>
     <th>Nombre</th>
     <th>Precio</th>
     <th>Descripción</th>

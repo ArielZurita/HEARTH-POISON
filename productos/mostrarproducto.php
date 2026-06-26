@@ -10,10 +10,14 @@ if ($conexion->connect_error){
     die("Error de conexión: " . $conexion->connect_error);
 }
 
-$codigo = $_GET['codigo'];
+if(isset($_GET['codigo'])){
+    $codigo = $_GET['codigo'];
 
-$sql = "SELECT * FROM productos WHERE codigo='$codigo'";
-$resultado = $conexion->query($sql);
+    $sql = "SELECT * FROM productos WHERE codigo='$codigo'";
+    $resultado = $conexion->query($sql);
+} else {
+    die("No llegó el código del producto");
+}
 ?>
 
 <!DOCTYPE html>
@@ -23,7 +27,6 @@ $resultado = $conexion->query($sql);
 <title>Detalle Producto</title>
 
 <style>
-
 *{
     margin:0;
     padding:0;
@@ -39,7 +42,6 @@ body{
     align-items:center;
     min-height:100vh;
 }
-
 
 .principal{
     width: 420px;
@@ -92,6 +94,7 @@ h2{
     color:#fff;
     margin-top:3px;
 }
+
 .boton{
     margin-top:25px;
 }
@@ -112,7 +115,7 @@ h2{
     border-radius:8px;
 }
 
-.btn-volver:hover{
+.volver:hover{
     background:#000;
     color:#fff;
 }
@@ -120,57 +123,55 @@ h2{
 </head>
 
 <body>
-<?php include '../header.php'; ?>
+
 <div class="principal">
+    <h2>Detalle Producto</h2>
 
-<h2>Detalle Producto</h2>
+    <div class="info">
+        <?php
+        if ($resultado->num_rows > 0) {
+            $fila = $resultado->fetch_assoc();
 
-<div class="info">
+            echo "
+            <div class='campo'>
+                <div class='label'>Código</div>
+                <div class='valor'>{$fila['codigo']}</div>
+            </div>
 
-<?php
-if ($resultado->num_rows > 0) {
-    while ($fila = $resultado->fetch_assoc()) {
-        echo "
-        <div class='campo'>
-            <div class='label'>Código</div>
-            <div class='valor'>{$fila['codigo']}</div>
+            <div class='campo'>
+                <div class='label'>Nombre</div>
+                <div class='valor'>{$fila['nombre']}</div>
+            </div>
+
+            <div class='campo'>
+                <div class='label'>Precio</div>
+                <div class='valor'>Bs {$fila['precio']}</div>
+            </div>
+
+            <div class='campo'>
+                <div class='label'>Descripción</div>
+                <div class='valor'>{$fila['descripcion']}</div>
+            </div>
+
+            <div class='campo'>
+                <div class='label'>Stock</div>
+                <div class='valor'>{$fila['stock']}</div>
+            </div>
+
+            <div class='campo'>
+                <div class='label'>Costo</div>
+                <div class='valor'>Bs {$fila['costo']}</div>
+            </div>
+            ";
+        } else {
+            echo "<p>No se encontró el producto.</p>";
+        }
+        ?>
+
+        <div class="boton">
+            <a href="leerproducto.php" class="volver">Volver</a>
         </div>
-
-        <div class='campo'>
-            <div class='label'>Nombre</div>
-            <div class='valor'>{$fila['nombre']}</div>
-        </div>
-
-        <div class='campo'>
-            <div class='label'>Precio</div>
-            <div class='valor'>Bs {$fila['precio']}</div>
-        </div>
-
-        <div class='campo'>
-            <div class='label'>Descripción</div>
-            <div class='valor'>{$fila['descripcion']}</div>
-        </div>
-
-        <div class='campo'>
-            <div class='label'>Stock</div>
-            <div class='valor'>{$fila['stock']}</div>
-        </div>
-
-        <div class='campo'>
-            <div class='label'>Costo</div>
-            <div class='valor'>Bs {$fila['costo']}</div>
-        </div>
-        ";
-    }
-}
-?>
-<div class="boton">
-    <a href="leerproducto.php" class="volver">
-        Volver
-    </a>
-</div>
-</div>
-
+    </div>
 </div>
 
 </body>

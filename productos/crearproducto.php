@@ -9,7 +9,6 @@
 
 <style>
 
-
 *{
     margin: 0;
     padding: 0;
@@ -25,7 +24,6 @@ body{
     align-items: center;
     min-height: 100vh;
 }
-
 
 .contenedor{
     width: 420px;
@@ -54,7 +52,6 @@ label{
     margin-bottom: 6px;
 }
 
-
 input{
     width: 100%;
     padding: 12px 14px;
@@ -72,7 +69,6 @@ input:focus{
     border-color: #fff;
 }
 
-
 .error{
     color: #ff4d4d;
     font-size: 11px;
@@ -81,7 +77,6 @@ input:focus{
     margin-bottom: 10px;
     display: none;
 }
-
 
 button{
     width: 100%;
@@ -108,6 +103,7 @@ button:hover{
 
 <body>
 <?php include '../header.php'; ?>
+
 <div class="contenedor">
 
     <h2>Crear Producto</h2>
@@ -115,7 +111,7 @@ button:hover{
     <form action="registroproducto.php" id="formulario" method="POST">
 
         <label>Código</label>
-        <input type="text" name="codigo" id="codigo">
+        <input type="number" name="codigo" id="codigo">
         <div class="error" id="errorCodigo">Ingrese el código</div>
 
         <label>Nombre</label>
@@ -145,16 +141,14 @@ button:hover{
 </div>
 
 <script>
-
 $(document).ready(function(){
 
     $("#formulario").submit(function(e){
 
         let validar = true;
-
         $(".error").hide();
 
-        if($("#codigo").val() === ""){
+                if($("#codigo").val() === ""){
             $("#errorCodigo").show();
             validar = false;
         }
@@ -191,7 +185,6 @@ $(document).ready(function(){
     });
 
 });
-
 </script>
 
 </body>
