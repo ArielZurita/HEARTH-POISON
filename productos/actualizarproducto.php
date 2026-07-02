@@ -2,224 +2,236 @@
 $servername  = "localhost";
 $username = "root";
 $password = "";
-$bdname = "proyectocuba";
+$bdname = "proyetocuba";
 
 $conn = new mysqli($servername, $username, $password, $bdname);
 if ($conn->connect_error) {
     die("Error de conexión: " . $conn->connect_error);
 }
-$codigo=$_GET['codigo'];
-$sql="SELECT * FROM productos WHERE codigo='$codigo'";
-$resultado=$conn->query($sql);
-    if($resultado->num_rows > 0){
-        while($fila=$resultado->fetch_assoc()){
-            $nombre=$fila['nombre'];
-            $precio=$fila['precio'];
-            $descripcion=$fila['descripcion'];
-            $stock=$fila['stock'];
-            $costo=$fila['costo'];
-        }
+
+/* ACTUALIZAR */
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+    $codigo = $_POST['codigo'];
+    $nombre = $_POST['nombre'];
+    $descripcion = $_POST['descripcion'];
+    $precio = $_POST['precio'];
+    $costo = $_POST['costo'];
+    $stock = $_POST['stock'];
+
+    $sql = "UPDATE productos 
+            SET nombre='$nombre',
+                descripcion='$descripcion',
+                precio='$precio',
+                costo='$costo',
+                stock='$stock'
+            WHERE codigo='$codigo'";
+
+    if($conn->query($sql) === TRUE){
+        echo "<script>alert('Producto actualizado correctamente'); window.location='leerproducto.php';</script>";
+        exit();
+    } else {
+        echo "Error al actualizar: " . $conn->error;
     }
+}
+
+/* MOSTRAR DATOS EN EL FORMULARIO */
+$codigo = $_GET['codigo'];
+
+$sql = "SELECT * FROM productos WHERE codigo='$codigo'";
+$resultado = $conn->query($sql);
+
+if ($resultado->num_rows > 0) {
+    $fila = $resultado->fetch_assoc();
+    $codigo = $fila['codigo'];
+    $nombre = $fila['nombre'];
+    $precio = $fila['precio'];
+    $descripcion = $fila['descripcion'];
+    $stock = $fila['stock'];
+    $costo = $fila['costo'];
+}
 ?>
 
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Registro de Perfumes</title>
+<meta charset="UTF-8">
+<title>Editar Producto</title>
 
-    <script src="https://code.jquery.com/jquery-3.6.3.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.3.min.js"></script>
 
-    <style>
-        body{
-            margin: 0;
-            padding: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background: linear-gradient(to right, #f8d7e3, #f3c4d6);
-        }
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
 
-        .contenedor{
-            width: 400px;
-            margin: 50px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
-        }
+body{
+    background: #090909;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
 
-        h2{
-            text-align: center;
-            color: #c2185b;
-        }
+.contenedor{
+    width: 420px;
+    background: #0f0f0f;
+    border: 1px solid #1a1a1a;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
 
-        label{
-            color: #880e4f;
-            font-weight: bold;
-        }
+h2{
+    text-align: center;
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
 
-        input{
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-            outline: none;
-        }
+label{
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 6px;
+}
 
-        input:focus{
-            border: 1px solid #e91e63;
-        }
+input{
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    background: transparent;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+    transition: 0.3s ease;
+}
 
-        button{
-            width: 100%;
-            padding: 12px;
-            border: none;
-            background: #e91e63;
-            color: white;
-            font-size: 16px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
+input:focus{
+    border-color: #fff;
+}
 
-        button:hover{
-            background: #c2185b;
-        }
+.error{
+    color: #ff4d4d;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: -12px;
+    margin-bottom: 10px;
+    display: none;
+}
 
-        .error{
-            color: red;
-            font-size: 13px;
-            display: none;
-            margin-top: -10px;
-            margin-bottom: 10px;
-        }
-    </style>
+button{
+    width: 100%;
+    padding: 14px;
+    background: #fff;
+    color: #000;
+    border: none;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+button:hover{
+    background: #000;
+    color: #fff;
+    border: 1px solid #fff;
+}
+</style>
 </head>
-<body>
 
+<body>
 <div class="contenedor">
 
-    <h2>Registro de Perfumes</h2>
+<h2>Editar Producto</h2>
 
-    <form id="formulario" action="" method="POST">
+<form id="formulario" method="POST">
 
-        <label>Código</label>
-        <input type="text" name="codigo" id="codigo">
-        <div class="error" id="errorCodigo">Ingrese el código</div>
+<label>Código</label>
+<input type="text" name="codigo" id="codigo" value="<?php echo $codigo; ?>" readonly>
+<div class="error" id="errorCodigo">Ingrese el código</div>
 
-        <label>Nombre</label>
-        <input type="text" name="nombre" id="nombre">
-        <div class="error" id="errorNombre">Ingrese el nombre</div>
+<label>Nombre</label>
+<input type="text" name="nombre" id="nombre" value="<?php echo $nombre; ?>">
+<div class="error" id="errorNombre">Ingrese el nombre</div>
 
-        <label>Descripción</label>
-        <input type="text" name="descripcion" id="descripcion">
-        <div class="error" id="errorDescripcion">Ingrese la descripción</div>
+<label>Descripción</label>
+<input type="text" name="descripcion" id="descripcion" value="<?php echo $descripcion; ?>">
+<div class="error" id="errorDescripcion">Ingrese la descripción</div>
 
-        <label>Precio</label>
-        <input type="number" name="precio" id="precio">
-        <div class="error" id="errorPrecio">Ingrese el precio</div>
+<label>Precio</label>
+<input type="number" name="precio" id="precio" value="<?php echo $precio; ?>">
+<div class="error" id="errorPrecio">Ingrese el precio</div>
 
-        <label>Costo</label>
-        <input type="number" name="costo" id="costo">
-        <div class="error" id="errorCosto">Ingrese el costo</div>
+<label>Costo</label>
+<input type="number" name="costo" id="costo" value="<?php echo $costo; ?>">
+<div class="error" id="errorCosto">Ingrese el costo</div>
 
-        <label>Stock</label>
-        <input type="number" name="stock" id="stock">
-        <div class="error" id="errorStock">Ingrese el stock</div>
+<label>Stock</label>
+<input type="number" name="stock" id="stock" value="<?php echo $stock; ?>">
+<div class="error" id="errorStock">Ingrese el stock</div>
 
-        <button type="submit">Guardar Perfume</button>
+<button type="submit">Actualizar Producto</button>
 
-    </form>
+</form>
 
 </div>
 
 <script>
-
 $(document).ready(function(){
 
-    $("#formulario").submit(function(e){
+$("#formulario").submit(function(e){
 
-        var codigo = $("#codigo").val();
-        var nombre = $("#nombre").val();
-        var descripcion = $("#descripcion").val();
-        var precio = $("#precio").val();
-        var costo = $("#costo").val();
-        var stock = $("#stock").val();
+    var validar = true;
+    $(".error").hide();
 
-        var validar = true;
+    if($("#codigo").val() === ""){
+        $("#errorCodigo").show();
+        validar = false;
+    }
 
-        if(codigo == ""){
-            $("#errorCodigo").show();
-            validar = false;
-        }else{
-            $("#errorCodigo").hide();
-        }
+    if($("#nombre").val() === ""){
+        $("#errorNombre").show();
+        validar = false;
+    }
 
-        if(nombre == ""){
-            $("#errorNombre").show();
-            validar = false;
-        }else{
-            $("#errorNombre").hide();
-        }
+    if($("#descripcion").val() === ""){
+        $("#errorDescripcion").show();
+        validar = false;
+    }
 
-        if(descripcion == ""){
-            $("#errorDescripcion").show();
-            validar = false;
-        }else{
-            $("#errorDescripcion").hide();
-        }
+    if($("#precio").val() === ""){
+        $("#errorPrecio").show();
+        validar = false;
+    }
 
-        if(precio == ""){
-            $("#errorPrecio").show();
-            validar = false;
-        }else{
-            $("#errorPrecio").hide();
-        }
+    if($("#costo").val() === ""){
+        $("#errorCosto").show();
+        validar = false;
+    }
 
-        if(costo == ""){
-            $("#errorCosto").show();
-            validar = false;
-        }else{
-            $("#errorCosto").hide();
-        }
+    if($("#stock").val() === ""){
+        $("#errorStock").show();
+        validar = false;
+    }
 
-        if(stock == ""){
-            $("#errorStock").show();
-            validar = false;
-        }else{
-            $("#errorStock").hide();
-        }
-
-        if(validar == false){
-            e.preventDefault();
-        }
-
-    });
-
+    if(!validar){
+        e.preventDefault();
+    }
 });
 
+});
 </script>
 
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-?>
