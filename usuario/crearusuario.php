@@ -1,214 +1,222 @@
-<?php
-$servername = "localhost";
-$username = "root";
-$password = "";
-$bdname = "proyectocuba";
-
-$conn = new mysqli($servername, $username, $password, $bdname);
-
-if ($conexion->connect_error) {
-     die ("Conexion fallida:".$conn->connect_error);
-}
-$codigo=$_GET['codigo'];
-$sql="SELECT * FROM productos WHERE codigo='$codigo'";
-$resultado=$conn->query($sql);
-    if($resultado->num_rows > 0){
-        while($fila=$resultado->fetch_assoc()){
-            $nombre=$fila['nombre'];
-            $precio=$fila['precio'];
-            $descripcion=$fila['descripcion'];
-            $stock=$fila['stock'];
-            $costo=$fila['costo'];
-        }
-
-    $sql = "INSERT INTO productos(codigo, nombre, descripcion, precio, costo, stock)
-            VALUES ('$codigo','$nombre','$descripcion','$precio','$costo','$stock')";
-
-    if ($conexion->query($sql) === TRUE) {
-        echo "Se registró correctamente";
-    } else {
-        echo $conexion->error;
-    }
-}
-?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Registro de Perfumes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuarios</title>
 
-    <script src="https://code.jquery.com/jquery-3.6.3.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <style>
-        body{
+        *{
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
             font-family: Arial, Helvetica, sans-serif;
-            background: linear-gradient(to right, #f8d7e3, #f3c4d6);
+        }
+
+        body{
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .capa{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.55);
+            z-index: -1;
         }
 
         .contenedor{
-            width: 400px;
-            margin: 50px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+            width: 420px;
+            background: rgba(20,20,20,0.90);
+            padding: 35px;
+            border-radius: 12px;
+            border: 3px solid rgba(255, 75, 246, 0.83);
+            box-shadow: 0 0 30px rgba(0,0,0,.6);
+            backdrop-filter: blur(4px);
         }
 
         h2{
             text-align: center;
-            color: #c2185b;
+            color: white;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
         }
 
         label{
-            color: #880e4f;
-            font-weight: bold;
+            display: block;
+            color: #d0d0d0;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 13px;
         }
 
         input{
             width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            margin-bottom: 15px;
+            padding: 14px;
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.15);
             border-radius: 8px;
-            border: 1px solid #ccc;
+            color: white;
             outline: none;
+            transition: all .3s ease;
         }
 
         input:focus{
-            border: 1px solid #e91e63;
+            border-color: #ff4bf6;
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 0 10px rgba(255,75,246,0.3);
         }
 
-        button{
+        input::placeholder{
+            color: #aaa;
+        }
+
+        .button{
             width: 100%;
-            padding: 12px;
-            border: none;
-            background: #e91e63;
-            color: white;
-            font-size: 16px;
+            padding: 14px;
+            background: transparent;
+            border: 1px solid white;
             border-radius: 8px;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
             cursor: pointer;
+            transition: all .3s ease;
+            font-weight: bold;
         }
 
-        button:hover{
-            background: #c2185b;
-        }
-
-        .error{
-            color: red;
-            font-size: 13px;
-            display: none;
-            margin-top: -10px;
-            margin-bottom: 10px;
+        .button:hover{
+            background: white;
+            color: black;
         }
     </style>
 </head>
 <body>
 
-<div class="contenedor">
+    <?php include '../header.php'; ?>
 
-    <h2>Registro de Perfumes</h2>
+    <div class="capa"></div>
 
-    <form id="formulario" action="" method="POST">
+    <div class="contenedor">
+        <form action="registrousuario.php" method="post" id="CrearUsuario">
+            <h2>Bienvenido</h2>
 
-        <label>Código</label>
-        <input type="text" name="codigo" id="codigo">
-        <div class="error" id="errorCodigo">Ingrese el código</div>
+            <label for="CI">Carnet de Identidad</label>
+            <input type="text" placeholder="CARNET IDENTIDAD" name="CI" id="CI">
 
-        <label>Nombre</label>
-        <input type="text" name="nombre" id="nombre">
-        <div class="error" id="errorNombre">Ingrese el nombre</div>
+            <label for="Nombre">Nombre</label>
+            <input type="text" placeholder="NOMBRE(s)" name="Nombre" id="Nombre">
 
-        <label>Descripción</label>
-        <input type="text" name="descripcion" id="descripcion">
-        <div class="error" id="errorDescripcion">Ingrese la descripción</div>
+            <label for="Direccion">Dirección</label>
+            <input type="text" placeholder="DIRECCIÓN" name="Direccion" id="Direccion">
 
-        <label>Precio</label>
-        <input type="number" name="precio" id="precio">
-        <div class="error" id="errorPrecio">Ingrese el precio</div>
+            <label for="Numero">Número de Celular</label>
+            <input type="text" placeholder="NÚMERO DE CELULAR" name="Numero" id="Numero">
 
-        <label>Costo</label>
-        <input type="number" name="costo" id="costo">
-        <div class="error" id="errorCosto">Ingrese el costo</div>
+            <label for="Rol">Rol</label>
+            <input type="text" placeholder="ROL" name="Rol" id="Rol">
 
-        <label>Stock</label>
-        <input type="number" name="stock" id="stock">
-        <div class="error" id="errorStock">Ingrese el stock</div>
+            <label for="Estado">Estado</label>
+            <input type="text" placeholder="ESTADO" name="Estado" id="Estado">
 
-        <button type="submit">Guardar Perfume</button>
+            <input class="button" type="submit" value="Registrar">
+        </form>
+    </div>
 
-    </form>
+    <script>
+        document.getElementById("CrearUsuario").addEventListener("submit", function(event) {
+            event.preventDefault();
 
-</div>
+            var a = document.getElementById("CI");
+            var b = document.getElementById("Nombre");
+            var c = document.getElementById("Direccion");
+            var d = document.getElementById("Numero");
+            var e = document.getElementById("Rol");
+            var f = document.getElementById("Estado");
 
-<script>
+            var ex = /^[0-9]+$/;
+            var expRegNombre = /^[a-zA-ZÑñÁáÉéÍíÓóÚúÜü\s]+$/;
+            var expRegMinuscula = /^[a-zñáéíóúü\s]+$/;
 
-$(document).ready(function(){
+            function mostrarAlerta(mensaje, elemento) {
+                Swal.fire({
+                    icon: 'error',
+                    title: '¡Oops!',
+                    text: mensaje,
+                    confirmButtonColor: '#d63384',
+                    confirmButtonText: 'Entendido'
+                }).then(() => {
+                    elemento.focus();
+                });
+            }
 
-    $("#formulario").submit(function(e){
+            if (a.value.trim() == "") {
+                mostrarAlerta("El campo Carnet de Identidad no puede ir vacío", a);
+                return;
+            }
+            if (!ex.test(a.value)) {
+                mostrarAlerta("Introduce solo números en el Carnet de Identidad", a);
+                return;
+            }
 
-        var codigo = $("#codigo").val();
-        var nombre = $("#nombre").val();
-        var descripcion = $("#descripcion").val();
-        var precio = $("#precio").val();
-        var costo = $("#costo").val();
-        var stock = $("#stock").val();
+            if (b.value.trim() == "") {
+                mostrarAlerta("El campo Nombre no puede ir vacío", b);
+                return;
+            }
+            if (!expRegNombre.test(b.value)) {
+                mostrarAlerta("Introduce solo letras en el Nombre", b);
+                return;
+            }
 
-        var validar = true;
+            if (c.value.trim() == "") {
+                mostrarAlerta("El campo Dirección no puede ir vacío", c);
+                return;
+            }
 
-        if(codigo == ""){
-            $("#errorCodigo").show();
-            validar = false;
-        }else{
-            $("#errorCodigo").hide();
-        }
+            if (d.value.trim() == "") {
+                mostrarAlerta("El campo Número de Celular no puede ir vacío", d);
+                return;
+            }
+            if (!ex.test(d.value)) {
+                mostrarAlerta("Introduce solo números en el Celular", d);
+                return;
+            }
 
-        if(nombre == ""){
-            $("#errorNombre").show();
-            validar = false;
-        }else{
-            $("#errorNombre").hide();
-        }
+            if (e.value.trim() == "") {
+                mostrarAlerta("El campo Rol no puede ir vacío", e);
+                return;
+            }
+            if (!expRegMinuscula.test(e.value)) {
+                mostrarAlerta("Introduce solo minúsculas en el Rol", e);
+                return;
+            }
 
-        if(descripcion == ""){
-            $("#errorDescripcion").show();
-            validar = false;
-        }else{
-            $("#errorDescripcion").hide();
-        }
+            
+            if (f.value.trim() == "") {
+                mostrarAlerta("El campo Estado no puede ir vacío", f);
+                return;
+            }
+            if (!expRegNombre.test(f.value)) {
+                mostrarAlerta("Introduce solo letras en el Estado", f);
+                return;
+            }
 
-        if(precio == ""){
-            $("#errorPrecio").show();
-            validar = false;
-        }else{
-            $("#errorPrecio").hide();
-        }
-
-        if(costo == ""){
-            $("#errorCosto").show();
-            validar = false;
-        }else{
-            $("#errorCosto").hide();
-        }
-
-        if(stock == ""){
-            $("#errorStock").show();
-            validar = false;
-        }else{
-            $("#errorStock").hide();
-        }
-
-        if(validar == false){
-            e.preventDefault();
-        }
-
-    });
-
-});
-
-</script>
+            this.submit();
+        });
+    </script>
 
 </body>
 </html>
