@@ -5,18 +5,58 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+<style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+        body{
+            display: grid;
+            grid-template-rows: 100vh 150px;
+            grid-template-columns: 100%;
+            grid-template-areas:
+            "tres tres"
+            "cua cua";
+        }
+        section h1{
+            background-color: rgba(0, 154, 236, 0.571);
+            height: 50px;
+            border-radius: 10px;
+            margin: 20px;
+        }
+        section p{
+            background-color: rgba(81, 154, 200, 0.571);
+            height: auto;
+            border-radius: 10px;
+            margin: 20px;
+        }
+        section{
+           color:white;
+            background:linear-gradient(rgb(3, 3, 52),rgb(4, 40, 87),rgba(8, 78, 190, 0.568));
+            grid-area: tres;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        footer{
+            background-color: rgba(0, 154, 236, 0.571);
+            grid-area: cua;
+        }
+    </style>
 <body>
     <header> 
         <?php
         include("menu.php");
         ?>
     </header>
-    <section>   
-    <h1>  Mision  </h1>
-    <p> Crear perfumes de alta calidad que permitan a las personas expresar su personalidad y estilo a través de fragancias únicas, combinando innovación, elegancia y satisfacción del cliente.</p>
-     <h1>  Vision  </h1>
-    <p> Ser una marca líder en el mercado de perfumería, reconocida por la excelencia de sus productos, la innovación en sus fragancias y la capacidad de inspirar confianza y bienestar en nuestros clientes.</p>
-
+     <section>
+        <h1>MISIÓN</h1>
+        <p>Nuestra misión es elaborar y promover estos helados naturales y accesibles, impulsando el desarrollo local en Bolivia, apoyando y generando empleo a productores bolivianos, desarrollo industrial e impulso a la economía local generando hábitos de alimentación saludables, brindando un momento de unión en familia o con amigos. </p>
     </section>
+    <footer>
+        <p> 2023 Mi Sitio Web. Todos los derechos reservados.</p>
+    </footer>
 </body>
 </html>

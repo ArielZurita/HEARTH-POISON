@@ -8,15 +8,7 @@
 </head>
 <body>
 
-    <header>
-        <h1>HEARTH POISON</h1>
-        <nav>
-            <a href="paginaprincipal.php" class="active">Inicio</a>
-            <a href="paginanosotros.php">Nosotros</a>
-            <a href="paginaproductos.php">Productos</a>
-            <a href="/HEARTH-POISON/usuario/paginasesion.php">Iniciar Sesión</a>
-        </nav>
-    </header>
+    <?php include 'header.php'; ?>
 
     <main>
         <section class="hero">
@@ -47,18 +39,7 @@
         </section>
     </main>
 
-    <footer>
-        <div class="footer-content">
-            <div class="footer-brand">
-                <h3>HEARTH POISON</h3>
-                <p style="color: #666; font-size: 12px; letter-spacing: 2px;">LUXURY • STYLE • POWER</p>
-            </div>
-            <div class="footer-info">
-                <p>📍 Cochabamba - Bolivia</p>
-                <p>📞 +591 70000000 | contacto@hearthpoison.com</p>
-            </div>
-        </div>
-    </footer>
+   <?php include 'footer.php'; ?>
 
 </body>
 </html>
